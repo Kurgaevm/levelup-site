@@ -148,9 +148,9 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 .hero .sub{color:var(--muted);font-size:1.1rem;max-width:38em;margin-bottom:36px}
 .hero .btns{display:flex;flex-wrap:wrap;gap:14px}
 .hero .trust{padding:30px 0 0}
-.hero-list{list-style:none;display:grid;gap:9px;margin-top:32px;max-width:30em}
-.hero-list li{position:relative;padding-left:24px;font-size:.98rem}
-.hero-list li::before{content:'';position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--sun-deep)}
+.hero-list{list-style:none;display:flex;flex-wrap:wrap;column-gap:9px;row-gap:8px;margin-top:30px;font-size:.85rem;color:var(--muted);line-height:1.5}
+.hero-list li{display:inline-flex;align-items:center}
+.hero-list li:not(:last-child)::after{content:'·';margin-left:9px;color:var(--iris);opacity:.6;font-weight:700}
 
 /* ---------- полоса цифр под hero ---------- */
 .stats{padding:0}
@@ -163,7 +163,8 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 @media(max-width:760px){.stats .grid{grid-template-columns:1fr 1fr;gap:20px 16px}.stats .grid .stat:last-child{grid-column:1/-1}}
 
 /* ---------- видео тарифа «Старт» ---------- */
-.v-sec .wrap{max-width:860px}
+.v-sec{padding-top:32px}
+.v-sec .wrap{max-width:1240px}
 .v-sec .v-badge{margin-bottom:18px}
 .v-embed{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r-big);overflow:hidden;background:#1A1430;margin:34px 0 30px;box-shadow:0 18px 48px rgba(26,20,48,.14)}
 .v-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
@@ -349,6 +350,8 @@ footer a:hover{color:var(--text)}
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
+  <div class="blob blob-a" aria-hidden="true"></div>
+  <div class="blob blob-b" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <p class="eyebrow">
@@ -381,23 +384,14 @@ footer a:hover{color:var(--text)}
         <li>Отвечает 24/7, без выходных и обедов</li>
         <li>4 мессенджера: WhatsApp, Telegram, MAX и ВК — плюс сообщения из групп ВК</li>
         <li>Запись сразу в ваш журнал YClients</li>
-        <li>Напоминания о визите включены</li>
+        <li>Напоминание о визите</li>
       </ul>
     </div>
 
   </div>
 </section>
 
-<!-- ============ ПОЛОСА ЦИФР ============ -->
-<section class="stats" aria-label="Ключевые цифры">
-  <div class="wrap grid">
-    <div class="stat"><b>10 сек</b><span>средний ответ клиенту</span></div>
-    <div class="stat"><b>24/7/365</b><span>без выходных и обедов</span></div>
-    <div class="stat"><b>4 + ВК</b><span>мессенджера: WhatsApp, Telegram, MAX, ВК — и сообщения из групп ВК</span></div>
-  </div>
-</section>
-
-<!-- ============ ВИДЕО: ТАРИФ «СТАРТ» ============ -->
+<!-- ============ ВИДЕО: ТАРИФ «СТАРТ» (второй блок) ============ -->
 <section class="v-sec" id="start" aria-label="Тариф Старт — видео">
   <div class="wrap">
     <p class="v-badge"><span class="p-badge">Тариф «Старт» · 15 000 ₽/мес</span></p>
@@ -411,6 +405,15 @@ footer a:hover{color:var(--text)}
       <a class="btn btn-ghost" href="#price">Смотреть все тарифы</a>
       <span class="note">Подключение и настройка входят в тариф.</span>
     </div>
+  </div>
+</section>
+
+<!-- ============ ПОЛОСА ЦИФР ============ -->
+<section class="stats" aria-label="Ключевые цифры">
+  <div class="wrap grid">
+    <div class="stat"><b>10 сек</b><span>средний ответ клиенту</span></div>
+    <div class="stat"><b>24/7/365</b><span>без выходных и обедов</span></div>
+    <div class="stat"><b>4</b><span>мессенджера: WhatsApp, Telegram, MAX, сообщения из групп ВК</span></div>
   </div>
 </section>
 
@@ -436,18 +439,18 @@ footer a:hover{color:var(--text)}
     <h2>Подходит для любого бизнеса в сфере услуг</h2>
     <p class="lede">Единственное требование — вы работаете на YClients. Дальше бот подстраивается под ваш зал, услуги и мастеров.</p>
     <div class="biz-grid">
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.3 7.6 20 19M8.3 16.4 20 5"/></svg></span>Салоны красоты</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="8" height="15" rx="4"/><path d="M8 8.5c2.7 1.4 5.3 1.4 8 0M8 12.5c2.7 1.4 5.3 1.4 8 0M12 18v3"/></svg></span>Барбершопы</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6v3H9z"/><path d="M8 9h8l1 9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3l1-9z"/></svg></span>Ногтевые студии</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M9 15c1.8 1.4 4.2 1.4 6 0"/></svg></span>Косметология</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Брови и ресницы</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10a5 5 0 0 1 5-5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H8a5 5 0 0 1-5-5z"/><path d="M13 10h2l1.5 8.5a1.8 1.8 0 0 1-1.8 2h-.2M5.5 12.5V21"/></svg></span>Парикмахерские</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg></span>Тату и пирсинг</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4c1.8 2.2 1.8 4.8 0 7-1.8-2.2-1.8-4.8 0-7z"/><path d="M5 8c2.8.4 4.8 2 6 5-3 .4-5.2-1.2-6-5z"/><path d="M19 8c-.8 3.8-3 5.4-6 5 1.2-3 3.2-4.6 6-5z"/><path d="M4 16c2.4 2.4 5 3.6 8 3.6s5.6-1.2 8-3.6"/></svg></span>Массаж и SPA</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11h6v9H9z"/><path d="M10 11V6l4-2v7"/></svg></span>Визаж и макияж</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10L5.6 18.4"/></svg></span>Студии загара</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20C9 15 13 11 20 4"/></svg></span>Эпиляция</div>
-      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18"/><path d="M5 21V10h6v11"/><path d="M13 21V4h6v17"/></svg></span>Сети салонов</div>
+      <div class="biz-card" data-img="/img/biz/salony.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.3 7.6 20 19M8.3 16.4 20 5"/></svg></span>Салоны красоты</div>
+      <div class="biz-card" data-img="/img/biz/barbershopy.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="8" height="15" rx="4"/><path d="M8 8.5c2.7 1.4 5.3 1.4 8 0M8 12.5c2.7 1.4 5.3 1.4 8 0M12 18v3"/></svg></span>Барбершопы</div>
+      <div class="biz-card" data-img="/img/biz/nogtevye.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6v3H9z"/><path d="M8 9h8l1 9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3l1-9z"/></svg></span>Ногтевые студии</div>
+      <div class="biz-card" data-img="/img/biz/kosmetologiya.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M9 15c1.8 1.4 4.2 1.4 6 0"/></svg></span>Косметология</div>
+      <div class="biz-card" data-img="/img/biz/brovi.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Брови и ресницы</div>
+      <div class="biz-card" data-img="/img/biz/parikmaherskie.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10a5 5 0 0 1 5-5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H8a5 5 0 0 1-5-5z"/><path d="M13 10h2l1.5 8.5a1.8 1.8 0 0 1-1.8 2h-.2M5.5 12.5V21"/></svg></span>Парикмахерские</div>
+      <div class="biz-card" data-img="/img/biz/tatoo.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg></span>Тату и пирсинг</div>
+      <div class="biz-card" data-img="/img/biz/spa.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4c1.8 2.2 1.8 4.8 0 7-1.8-2.2-1.8-4.8 0-7z"/><path d="M5 8c2.8.4 4.8 2 6 5-3 .4-5.2-1.2-6-5z"/><path d="M19 8c-.8 3.8-3 5.4-6 5 1.2-3 3.2-4.6 6-5z"/><path d="M4 16c2.4 2.4 5 3.6 8 3.6s5.6-1.2 8-3.6"/></svg></span>Массаж и SPA</div>
+      <div class="biz-card" data-img="/img/biz/vizazh.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11h6v9H9z"/><path d="M10 11V6l4-2v7"/></svg></span>Визаж и макияж</div>
+      <div class="biz-card" data-img="/img/biz/zagar.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10L5.6 18.4"/></svg></span>Студии загара</div>
+      <div class="biz-card" data-img="/img/biz/epilyaciya.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20C9 15 13 11 20 4"/></svg></span>Эпиляция</div>
+      <div class="biz-card" data-img="/img/biz/seti.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18"/><path d="M5 21V10h6v11"/><path d="M13 21V4h6v17"/></svg></span>Сети салонов</div>
     </div>
     <p class="biz-note">Работаем с салонами любого размера — от мастера-одиночки до сети филиалов.</p>
   </div>
@@ -637,6 +640,10 @@ footer a:hover{color:var(--text)}
         <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.51 8.9 19.1c.36 0 .7-.15.96-.42l2.3-2.2 4.76 3.48c.87.48 1.5.23 1.72-.8l3.12-14.6c.28-1.3-.47-1.8-1.33-1.5L1.6 9.4c-1.27.5-1.25 1.2-.22 1.5l4.66 1.45L18.3 5.3c.5-.33.96-.15.58.18L9.04 15.5z"/></svg>
         Бот Telegram
       </a>
+      <a class="btn btn-ghost" href="https://max.ru/se13374980_1_bot" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v11H8l-4 3.5V6z" stroke-linejoin="round"/><path d="M8 10.5h8M8 13.5h5" stroke-linecap="round"/></svg>
+        Бот MAX
+      </a>
     </div>
     <div class="cmodal-div"><span>или</span></div>
     <p class="cmodal-callhead">Заявка на звонок</p>
@@ -766,6 +773,100 @@ footer a:hover{color:var(--text)}
         btn.disabled=false;btn.textContent='Перезвоните мне';
       });
   });
+})();
+</script>
+
+<!-- ============ движение: hero-блобы, появления при скролле, hover-превью направлений ============ -->
+<style>
+/* живой первый экран: мягкие пятна света, плывут медленно */
+.hero{position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;z-index:0}
+.blob-a{width:640px;height:640px;top:-240px;right:-200px;background:radial-gradient(circle at center,rgba(107,63,228,.12),rgba(107,63,228,0) 66%);animation:driftA 16s ease-in-out infinite alternate}
+.blob-b{width:540px;height:540px;bottom:-260px;left:-210px;background:radial-gradient(circle at center,rgba(255,213,0,.16),rgba(255,213,0,0) 66%);animation:driftB 13s ease-in-out infinite alternate}
+.hero .wrap{position:relative;z-index:1}
+@keyframes driftA{from{transform:translate(0,0) scale(1)}to{transform:translate(-44px,38px) scale(1.06)}}
+@keyframes driftB{from{transform:translate(0,0) scale(1)}to{transform:translate(38px,-32px) scale(1.05)}}
+/* каскадный выход hero при загрузке */
+.hero .eyebrow,.hero h1,.hero .sub,.hero .btns,.hero .trust,.hero .hero-list{opacity:0;animation:riseIn .7s cubic-bezier(.19,.74,.22,1) forwards}
+.hero .eyebrow{animation-delay:.05s}
+.hero h1{animation-delay:.14s}
+.hero .sub{animation-delay:.22s}
+.hero .btns{animation-delay:.3s}
+.hero .trust{animation-delay:.38s}
+.hero .hero-list{animation-delay:.46s}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* плавные появления при скролле */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.19,.74,.22,1)}
+.rv.in{opacity:1;transform:none}
+.rv.done{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,opacity .3s ease}
+/* hover-превью в «Для кого» */
+.biz-card{transition:opacity .65s ease,transform .65s cubic-bezier(.19,.74,.22,1),border-color .25s ease}
+.biz-card:hover{transform:translateY(-3px)}
+.biz-preview{position:fixed;z-index:70;width:264px;aspect-ratio:4/3;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-52%) scale(.88);transition:opacity .22s ease,transform .22s ease,left .14s ease-out,top .14s ease-out;box-shadow:0 24px 60px rgba(26,20,48,.28);will-change:transform,left,top}
+.biz-preview.on{opacity:1;transform:translate(-50%,-52%) scale(1)}
+.biz-preview img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){
+  .blob{animation:none}
+  .hero .eyebrow,.hero h1,.hero .sub,.hero .btns,.hero .trust,.hero .hero-list{animation:none;opacity:1}
+  .rv{opacity:1;transform:none;transition:none}
+  .biz-preview{transition:opacity .2s ease}
+}
+</style>
+<script>
+(function(){
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 1) появления при скролле: заголовки, карточки, тарифы, шаги, faq */
+  if(!rm&&'IntersectionObserver' in window){
+    var sel=['section h2','section .lede','.stat','.v-embed','.v-cta','.feat','.ben','.biz-card','.case','.p-row','.p-addon','.step','.band-in','.faq details'];
+    var els=[];
+    sel.forEach(function(s){els=els.concat(Array.prototype.slice.call(document.querySelectorAll(s)));});
+    var counts=new Map();
+    els.forEach(function(el){
+      var p=el.parentElement,i=counts.get(p)||0;counts.set(p,i+1);
+      el.classList.add('rv');
+      el.style.transitionDelay=Math.min(i,7)*70+'ms';
+    });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var el=en.target;io.unobserve(el);
+        el.classList.add('in');
+        setTimeout(function(){el.classList.add('done');el.style.transitionDelay='';},1100);
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+  /* 2) видео «Старт»: автозапуск при заходе в экран */
+  var vf=document.querySelector('.v-embed iframe');
+  if(vf&&'IntersectionObserver' in window){
+    var base=vf.getAttribute('data-src')||vf.src;vf.setAttribute('data-src',base);
+    var vio=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting)return;vio.disconnect();
+        if(!vf.dataset.started){vf.dataset.started='1';vf.src=base+(base.indexOf('?')>-1?'&':'?')+'autoplay=1';}
+      });
+    },{threshold:.3});
+    vio.observe(vf.closest('.v-embed'));
+  }
+  /* 3) hover-превью направлений (только десктоп с мышью) */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var pv=document.createElement('div');pv.className='biz-preview';pv.setAttribute('aria-hidden','true');
+    var im=document.createElement('img');im.alt='';im.decoding='async';pv.appendChild(im);document.body.appendChild(pv);
+    var move=function(e){
+      var x=e.clientX+150,y=e.clientY-20;
+      if(x>window.innerWidth-150)x=e.clientX-150;
+      if(y<150)y=150;if(y>window.innerHeight-110)y=window.innerHeight-110;
+      pv.style.left=x+'px';pv.style.top=y+'px';
+    };
+    document.querySelectorAll('.biz-card').forEach(function(c){
+      c.addEventListener('mouseenter',function(e){im.src=c.getAttribute('data-img');pv.classList.add('on');move(e);});
+      c.addEventListener('mousemove',move);
+      c.addEventListener('mouseleave',function(){pv.classList.remove('on');});
+    });
+    window.addEventListener('load',function(){
+      document.querySelectorAll('.biz-card[data-img]').forEach(function(c){var i=new Image();i.src=c.getAttribute('data-img');});
+    });
+  }
 })();
 </script>
 
