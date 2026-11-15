@@ -8,12 +8,13 @@
 <meta property="og:title" content="Level UP — ИИ-администратор салона на YClients">
 <meta property="og:description" content="Запись из мессенджеров в YClients 24/7. Напоминания, автозаполнение окошек, отчёты владельцу.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kurgaevm.github.io/levelup-site/">
+<meta property="og:url" content="https://leveln8n.ru/">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:image" content="https://kurgaevm.github.io/levelup-site/og.png">
+<meta property="og:image" content="https://leveln8n.ru/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171321'/%3E%3Cpath d='M9 7v14h10v4H5V7z' fill='%23B9A7F2'/%3E%3Cpath d='M17 7h10l-10 10V7z' fill='%23F3C6CE'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://leveln8n.ru/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD500'/%3E%3Cpath d='M9 7v14h10v4H5V7z' fill='%231A1430'/%3E%3Cpath d='M17 7h10l-10 10V7z' fill='%236B3FE4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{
@@ -25,10 +26,18 @@
   --text:#1A1430;
   --muted:#544D6E;
   --iris:#6B3FE4;
+  --iris-deep:#4A3B8F;
+  --sun:#FFD500;
+  --sun-deep:#F0C000;
   --rose:#E23D5B;
   --ok:#178A50;
-  --btn-bg:#6B3FE4;
-  --btn-text:#FFFFFF;
+  --ok-ink:#0E6B3D;
+  --btn-bg:#FFD500;
+  --btn-text:#1A1430;
+  --r-in:12px;
+  --r-card:16px;
+  --r-big:20px;
+  --r-pill:999px;
   --font-display:'Unbounded',sans-serif;
   --font-body:'Golos Text',sans-serif;
   --font-chat:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
@@ -43,6 +52,7 @@ body{
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
+body.no-scroll{overflow:hidden}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 a{color:var(--iris)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--iris);outline-offset:3px;border-radius:4px}
@@ -50,22 +60,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* ---------- nav ---------- */
 nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.02em;color:var(--text);text-decoration:none;white-space:nowrap}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.02em;color:var(--text);text-decoration:none;white-space:nowrap}
 .logo em{font-style:normal;color:var(--iris)}
+.logo svg{flex:none}
 nav .links{display:flex;gap:28px;align-items:center}
 nav .links a{color:var(--muted);text-decoration:none;font-size:.925rem}
 nav .links a:hover{color:var(--text)}
-nav .links a.btn:hover{color:var(--btn-text)}
+nav .links a.btn-primary,.mmenu a.btn-primary{color:var(--btn-text)}
+nav .links a.btn:hover,.mmenu a.btn:hover{color:var(--btn-text)}
 /* burger (мобильное меню) */
-.burger{display:none;background:none;border:0;cursor:pointer;padding:10px;margin:-10px;flex:none}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:13px;margin:-13px;flex:none}
 .burger span{display:block;width:22px;height:2px;border-radius:2px;background:var(--text);margin:5px 0;transition:transform .25s ease,opacity .25s ease}
 .burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger.x span:nth-child(2){opacity:0}
 .burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mmenu{display:none;position:fixed;top:64px;left:0;right:0;z-index:49;background:rgba(255,255,255,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);flex-direction:column;padding:6px 24px 20px}
+.mmenu{display:none;position:fixed;inset:0;top:0;z-index:49;background:#FFFFFF;flex-direction:column;padding:92px 24px 28px;overflow:auto}
 .mmenu.open{display:flex}
-.mmenu a{color:var(--text);text-decoration:none;font-size:1.05rem;padding:14px 4px;border-bottom:1px solid var(--line-soft)}
-.mmenu a.btn{border-bottom:none;margin:10px 0 2px;justify-content:center;color:var(--btn-text)}
+.mmenu a{color:var(--text);text-decoration:none;font-size:1.1rem;padding:16px 4px;border-bottom:1px solid var(--line-soft)}
+.mmenu a.btn{border-bottom:none;margin:14px 0 2px;justify-content:center;color:var(--btn-text)}
 .mmenu .btn{width:100%;justify-content:center}
 .mmenu button.btn{border-bottom:none;margin:2px 0 4px;color:var(--text)}
 @media(max-width:760px){
@@ -78,7 +90,7 @@ nav .links a.btn:hover{color:var(--btn-text)}
 .cmodal{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:20px}
 .cmodal[hidden]{display:none}
 .cmodal-bg{position:absolute;inset:0;background:rgba(26,20,48,.45);backdrop-filter:blur(6px)}
-.cmodal-card{position:relative;z-index:1;background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(26,20,48,.22);max-height:calc(100vh - 40px);overflow:auto}
+.cmodal-card{position:relative;z-index:1;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-big);padding:26px 24px 22px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(26,20,48,.22);max-height:calc(100vh - 40px);overflow:auto}
 .cmodal-card h3{font-family:var(--font-display);font-size:1.15rem;margin-bottom:6px}
 .cmodal-sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
 .cmodal-bots{display:flex;flex-direction:column;gap:10px}
@@ -88,14 +100,14 @@ nav .links a.btn:hover{color:var(--btn-text)}
 .cmodal-callhead{font-family:var(--font-display);font-weight:600;font-size:.95rem;margin-bottom:6px}
 .cmodal-callnote{font-size:.8rem;color:var(--muted);margin-bottom:12px}
 .cmodal-form{display:flex;flex-direction:column;gap:10px}
-.cmodal-form input{font-family:var(--font-body);font-size:.95rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+.cmodal-form input{font-family:var(--font-body);font-size:.95rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-in);padding:12px 14px;width:100%}
 .cmodal-form input::placeholder{color:var(--muted)}
 .cmodal-form input:focus{outline:2px solid var(--iris);outline-offset:0;border-color:transparent}
 .cmodal-form input.hp{position:absolute;left:-4000px;opacity:0;height:0;width:0}
 .cmodal-form .btn{justify-content:center}
 .cmodal-note{font-size:.75rem;color:var(--muted);text-align:center;margin:0}
 .cmodal-note a{color:var(--iris)}
-.cmodal-ok{display:flex;gap:10px;align-items:flex-start;background:rgba(23,138,80,.07);border:1px solid rgba(23,138,80,.3);color:var(--ok);border-radius:10px;padding:12px 14px;font-size:.9rem;line-height:1.5}
+.cmodal-ok{display:flex;gap:10px;align-items:flex-start;background:rgba(23,138,80,.07);border:1px solid rgba(23,138,80,.3);color:var(--ok-ink);border-radius:var(--r-in);padding:12px 14px;font-size:.9rem;line-height:1.5}
 .cmodal-err{color:var(--rose);font-size:.8rem;text-align:center}
 .cmodal-x{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--muted);font-size:1.05rem;cursor:pointer;padding:6px 10px;border-radius:8px;line-height:1}
 .cmodal-x:hover{color:var(--text);background:var(--surface)}
@@ -104,11 +116,11 @@ nav .links a.btn:hover{color:var(--btn-text)}
 .btn{
   display:inline-flex;align-items:center;gap:9px;
   font-family:var(--font-body);font-weight:600;font-size:1rem;
-  padding:14px 26px;border-radius:10px;text-decoration:none;
+  padding:15px 28px;border-radius:var(--r-pill);text-decoration:none;
   border:1px solid transparent;cursor:pointer;white-space:nowrap;
 }
 .btn-primary{background:var(--btn-bg);color:var(--btn-text)}
-.btn-primary:hover{background:#5A2FD0}
+.btn-primary:hover{background:var(--sun-deep)}
 .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
 .btn-ghost:hover{border-color:var(--iris)}
 .btn .ic{width:19px;height:19px;flex:none}
@@ -121,113 +133,102 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 @media(max-width:600px){section{padding:72px 0}}
 
 /* ---------- hero ---------- */
-.hero{padding:88px 0 96px}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .95fr;gap:56px;align-items:center}
-.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.22;letter-spacing:.005em;margin-bottom:22px}
-.hero h1 .yc{color:#E9A800}
+.hero{padding:96px 0 104px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .95fr;gap:64px;align-items:center}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.05rem,4.4vw,3.35rem);line-height:1.2;letter-spacing:.005em;margin-bottom:22px;text-wrap:balance}
 .eyebrow{
   display:inline-flex;align-items:center;gap:9px;
-  font-family:var(--font-display);font-weight:500;font-size:.8rem;letter-spacing:.03em;
+  font-family:var(--font-display);font-weight:500;font-size:.78rem;letter-spacing:.03em;
   color:var(--iris);border:1px solid rgba(107,63,228,.35);background:rgba(107,63,228,.06);
-  border-radius:99px;padding:8px 18px;margin-bottom:24px;
+  border-radius:var(--r-pill);padding:8px 16px;margin-bottom:26px;
 }
 .eyebrow .yc-lockup{display:inline-flex;align-items:center;gap:8px;flex:none}
 .eyebrow .yc-lockup svg{display:block}
 .eyebrow .yc-sep{width:1px;height:14px;background:rgba(107,63,228,.3);flex:none}
-.hero .sub{color:var(--muted);font-size:1.1rem;max-width:32em;margin-bottom:34px}
-.hero .btns{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:16px}
-.hero .note{font-size:.875rem;color:var(--muted)}/* буллеты под hero вместо чипов */
-.hero-list{list-style:none;display:grid;gap:9px;margin-top:30px;max-width:30em}
+.eyebrow .yc-tail-m{display:none}
+.hero .sub{color:var(--muted);font-size:1.1rem;max-width:32em;margin-bottom:36px}
+.hero .btns{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.hero-list{list-style:none;display:grid;gap:9px;margin-top:32px;max-width:30em}
 .hero-list li{position:relative;padding-left:24px;font-size:.98rem}
-.hero-list li::before{content:'';position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--iris)}
+.hero-list li::before{content:'';position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--sun-deep)}
 
 /* ---------- полоса цифр под hero ---------- */
 .stats{padding:0}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:58px;padding-bottom:58px}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:58px;padding-bottom:44px}
 .stat b{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.12;margin-bottom:6px}
 .stat span{color:var(--muted);font-size:.9rem}
-@media(max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr;gap:20px 16px}}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;padding-bottom:58px;font-size:.85rem;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{color:var(--iris);flex:none}
+@media(max-width:760px){.stats .grid{grid-template-columns:1fr 1fr;gap:20px 16px}}
 
 /* ---------- для кого ---------- */
-.whom{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.whom span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 14px;text-align:center;font-weight:600;font-size:.95rem}
+.whom{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.whom span{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px 16px;text-align:center;font-weight:600;font-size:.95rem}
 .whom span:hover{border-color:var(--iris)}
 @media(max-width:880px){.whom{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.whom{grid-template-columns:repeat(2,1fr)}}
 
 /* ---------- CTA-полоса после выгод ---------- */
 .band{padding:0}
-.band-in{display:flex;align-items:center;justify-content:space-between;gap:28px;background:rgba(107,63,228,.05);border:1px solid rgba(107,63,228,.3);border-radius:18px;padding:36px 40px}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:28px;background:rgba(107,63,228,.05);border:1px solid rgba(107,63,228,.3);border-radius:var(--r-big);padding:36px 40px}
 .band-in h2{margin-bottom:6px;font-size:clamp(1.2rem,2.4vw,1.6rem)}
 .band-in p{color:var(--muted);max-width:34em}
 .band-in .btn{flex:none}
 @media(max-width:760px){.band-in{flex-direction:column;align-items:flex-start;padding:28px 24px}}
-/* призыв под кнопками: крупная надпись */
-.cta-callout{font-family:var(--font-display);font-weight:600;font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.28;margin:14px 0 10px}
-.cta-callout em{font-style:normal;color:var(--iris)}
-.cta-tagline{color:var(--muted);font-size:1rem}
-.cta-tagline b{color:var(--iris);font-weight:600}
-/* блики на кнопках ботов: световая полоса + подсветка */
-.hero .btns .btn{position:relative;overflow:hidden;animation:btn-glow 3.2s ease-out infinite}
-.hero .btns .btn::after{
-  content:"";position:absolute;top:-50%;bottom:-50%;width:38%;left:-60%;
-  transform:skewX(-20deg);pointer-events:none;
-  animation:btn-glint 3.2s ease-in-out infinite;
-}
-.hero .btn-primary::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent)}
-.hero .btn-ghost::after{background:linear-gradient(100deg,transparent,rgba(107,63,228,.22),transparent)}
-@keyframes btn-glint{0%{left:-60%}60%,100%{left:130%}}
-@keyframes btn-glow{0%{box-shadow:0 0 0 0 rgba(107,63,228,.35)}70%,100%{box-shadow:0 0 0 10px rgba(107,63,228,0)}}
 @media(max-width:880px){
   .hero .wrap{grid-template-columns:1fr;gap:48px}
   .hero{padding:64px 0 72px}
 }
+@media(max-width:600px){
+  .eyebrow{font-size:.75rem;padding:7px 12px;gap:7px}
+  .eyebrow .yc-word{display:none}
+  .eyebrow .yc-sep{display:none}
+  .eyebrow .yc-tail{display:none}
+  .eyebrow .yc-tail-m{display:inline}
+}
 
 /* ---------- live bot (светлая секция) ---------- */
 .live{
-  min-height:100vh;min-height:100svh;
-  display:flex;align-items:center;
+  padding:136px 0;
   background:#F4F2F9;color:#1A1430;
 }
-.live .wrap{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
+.live .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
 .live .eyebrow-l{
   display:inline-flex;align-items:center;gap:9px;
   font-family:var(--font-display);font-weight:500;font-size:.78rem;letter-spacing:.03em;
   color:#1A1430;border:1px solid rgba(26,20,48,.22);background:rgba(26,20,48,.05);
-  border-radius:99px;padding:8px 18px;margin-bottom:26px;
+  border-radius:var(--r-pill);padding:8px 18px;margin-bottom:26px;
 }
 .live .dot{width:8px;height:8px;border-radius:50%;background:#1FA35C;flex:none;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .live h2{font-size:clamp(1.5rem,3vw,2.2rem);max-width:24ch;margin:0 auto 18px}
 .live .lede{color:#5F5878;margin:0 auto 40px;max-width:46ch}
 .live .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
-.live .btn-dark{background:#1A1430;color:#F2EFFA;border:1px solid #1A1430}
-.live .btn-dark:hover{background:#2B2349;border-color:#2B2349}
-.live .btn-line{background:transparent;color:#1A1430;border:1px solid rgba(26,20,48,.3)}
-.live .btn-line:hover{border-color:#1A1430}
-.live .note{font-size:.875rem;color:#5F5878}
-@media(max-width:600px){.live{padding:72px 0}}
+.live .note{font-size:.85rem;color:#5F5878}
+@media(max-width:600px){.live{padding:88px 0}}
 
 /* ---------- chat panel ---------- */
 .chat{
   font-family:var(--font-chat);
   background:var(--surface);
   border:1px solid var(--line);
-  border-radius:18px;
+  border-radius:var(--r-big);
   max-width:420px;justify-self:end;width:100%;
   overflow:hidden;
 }
 .chat-head{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--line-soft);background:var(--surface-2)}
-.chat-ava{width:38px;height:38px;border-radius:12px;background:var(--iris);color:var(--btn-text);font-family:var(--font-display);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex:none}
+.chat-ava{width:38px;height:38px;border-radius:var(--r-in);background:var(--iris);color:#FFFFFF;font-family:var(--font-display);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex:none}
 .chat-head b{font-size:.925rem;font-weight:600;display:block}
-.chat-head small{font-size:.775rem;color:var(--ok);display:flex;align-items:center;gap:6px}
+.chat-head small{font-size:.775rem;color:var(--ok-ink);display:flex;align-items:center;gap:6px}
 .chat-head small::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .chat-body{padding:20px 16px 18px;display:flex;flex-direction:column;gap:9px;min-height:380px}
-.msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:.9rem;line-height:1.45;position:relative}
-.msg time{display:block;font-size:.66rem;color:var(--muted);margin-top:5px}
-.msg-in{align-self:flex-start;background:#FFFFFF;border:1px solid var(--line);border-bottom-left-radius:4px}
-.msg-out{align-self:flex-end;background:#4A3B6E;color:#F3EFFC;border-bottom-right-radius:4px}
-.sys{align-self:center;font-size:.78rem;color:var(--ok);background:rgba(23,138,80,.08);border:1px solid rgba(23,138,80,.25);border-radius:99px;padding:5px 14px;margin-top:6px;display:inline-flex;align-items:center;gap:7px}
+.msg{max-width:82%;padding:10px 14px;border-radius:var(--r-card);font-size:.9rem;line-height:1.45;position:relative}
+.msg time{display:block;font-size:.75rem;color:var(--muted);margin-top:5px}
+.msg-out time{color:rgba(243,239,252,.72)}
+.msg-in{align-self:flex-start;background:#FFFFFF;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg-out{align-self:flex-end;background:#4A3B6E;color:#F3EFFC;border-bottom-right-radius:5px}
+.sys{align-self:center;font-size:.8rem;color:var(--ok-ink);background:rgba(23,138,80,.08);border:1px solid rgba(23,138,80,.25);border-radius:var(--r-pill);padding:5px 14px;margin-top:6px;display:inline-flex;align-items:center;gap:7px}
 .sys svg{flex:none}
 .typing{align-self:flex-start;display:flex;gap:4px;padding:13px 16px;background:var(--surface-2);border-radius:14px;border-bottom-left-radius:4px}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
@@ -239,37 +240,29 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 .chat.sequenced .msg,.chat.sequenced .sys{display:none}
 .chat.sequenced .msg.shown,.chat.sequenced .sys.shown{display:block}
 
-/* ---------- problem ---------- */
-.rows{border-top:1px solid var(--line-soft)}
-.row-line{display:grid;grid-template-columns:minmax(200px,.9fr) 1.4fr;gap:10px 40px;padding:26px 0;border-bottom:1px solid var(--line-soft)}
-.row-line b{font-weight:600;font-size:1.05rem;line-height:1.4}
-.row-line p{color:var(--muted);font-size:.975rem}
-.src-note{font-size:.8rem;color:var(--muted);opacity:.75;margin-top:20px}
-@media(max-width:640px){.row-line{grid-template-columns:1fr;gap:6px;padding:22px 0}}
-
 /* ---------- flow scheme: чередование тёмных и светлых блоков ---------- */
 .flow{display:flex;flex-direction:column;gap:8px;max-width:760px}
-.f-step{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;align-items:center;padding:20px 26px;border-radius:14px}
+.f-step{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;align-items:center;padding:20px 26px;border-radius:var(--r-card)}
 .f-step.dark{background:var(--surface);border:1px solid var(--line)}
 .f-step.lite{background:#F1EDFD;color:#1A1430}
-.f-num{font-family:var(--font-display);font-weight:500;font-size:.8rem;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--iris);background:var(--bg)}
-.f-step.lite .f-num{border-color:rgba(26,20,48,.28);color:#7A6BC0;background:transparent}
-.f-when{font-family:var(--font-display);font-weight:500;font-size:.68rem;letter-spacing:.06em;color:var(--iris);margin-bottom:3px;display:block}
-.f-step.lite .f-when{color:#7A6BC0}
+.f-num{font-family:var(--font-display);font-weight:500;font-size:.8rem;width:44px;height:44px;border-radius:var(--r-in);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--iris);background:var(--bg)}
+.f-step.lite .f-num{border-color:rgba(74,59,143,.4);color:var(--iris-deep);background:transparent}
+.f-when{font-family:var(--font-display);font-weight:500;font-size:.75rem;letter-spacing:.04em;color:var(--iris);margin-bottom:3px;display:block}
+.f-step.lite .f-when{color:var(--iris-deep)}
 .f-body b{font-weight:600;font-size:1.05rem;display:block;margin-bottom:4px}
 .f-body p{color:var(--muted);font-size:.95rem;max-width:36em}
 .f-step.lite .f-body p{color:#514870}
-.f-step.is-ok .f-num{border-color:var(--ok);color:#3BA56E}
+.f-step.is-ok .f-num{border-color:var(--ok);color:#0E6B3D}
 .f-yc{display:inline-block;vertical-align:-2px;margin-right:8px;border-radius:4px}
 .f-arrow{align-self:center;color:var(--muted);opacity:.5}
 .flow-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.flow-stats span{font-size:.825rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 14px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.flow-stats span{font-size:.85rem;color:var(--muted);border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 14px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
 .flow-stats .fs-y{color:var(--iris);border-color:rgba(107,63,228,.35)}
 @media(max-width:600px){.f-step{padding:16px 18px;gap:6px 14px}.f-num{width:38px;height:38px;border-radius:10px;font-size:.72rem}}
 
 /* ---------- features: плитки «одна система» ---------- */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.feat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 20px}
 .feat b{font-weight:600;font-size:1.02rem;display:block;margin-bottom:5px}
 .feat p{color:var(--muted);font-size:.95rem}
 .feat-accent{background:rgba(107,63,228,.06);border-color:rgba(107,63,228,.35)}
@@ -286,7 +279,7 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 
 /* ---------- case ---------- */
 .case{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-big);
   padding:44px 48px;max-width:760px;
 }
 .case-tag{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin-bottom:4px}
@@ -301,7 +294,8 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 /* ---------- pricing: салонный прайс-борд ---------- */
 .price{max-width:760px;border-top:1px solid var(--line)}
 .p-row{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px 40px;align-items:baseline}
-.p-row.hot{border-left:2px solid var(--iris);padding-left:24px;margin-left:-26px}
+.p-row.hot{background:var(--surface);border:1px solid rgba(107,63,228,.35);border-radius:var(--r-card);padding:26px;margin:12px -26px}
+.p-badge{font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.02em;color:#1A1430;background:var(--sun);border-radius:var(--r-pill);padding:4px 11px;white-space:nowrap}
 .p-name{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .p-name b{font-family:var(--font-display);font-weight:600;font-size:1.2rem}
 .p-name .leader{flex:1;min-width:40px;border-bottom:1px dotted var(--line);transform:translateY(-5px)}
@@ -311,12 +305,12 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 .p-desc em{font-style:normal;color:var(--text)}
 .p-addon{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;align-items:baseline}
 .p-addon span{color:var(--muted);font-size:.95rem}
-.p-addon b{font-weight:600;color:var(--iris);white-space:nowrap}
+.p-addon b{font-weight:600;color:var(--text);white-space:nowrap}
 .price-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.price-cta .note{font-size:.875rem;color:var(--muted)}
+.price-cta .note{font-size:.85rem;color:var(--muted)}
 .p-act{grid-column:1/-1;margin-top:16px}
-.btn-sm{padding:10px 20px;font-size:.9rem;border-radius:9px}
-@media(max-width:600px){.p-row.hot{margin-left:-12px;padding-left:14px}}
+.btn-sm{padding:11px 22px;font-size:.9rem;border-radius:var(--r-pill)}
+@media(max-width:600px){.p-row.hot{margin:12px -12px;padding:22px 16px}}
 
 /* ---------- connect ---------- */
 .steps{counter-reset:st;max-width:720px}
@@ -342,23 +336,27 @@ summary::after{content:'+';font-family:var(--font-display);color:var(--iris);fon
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);font-size:.975rem;padding:0 0 24px;max-width:38em}
 
-/* ---------- final cta ---------- */
+/* ---------- final cta (тёмный блок) ---------- */
+.final{background:#1A1430;color:#F2EFFA}
 .final .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
-.final h2{max-width:18em;font-size:clamp(1.85rem,4vw,2.8rem);line-height:1.2}
-.final .lede{margin-bottom:36px}
+.final h2{color:#FFFFFF;max-width:16em;font-size:clamp(1.85rem,4vw,2.8rem);line-height:1.26;text-wrap:balance}
+.final .lede{color:rgba(242,239,250,.75);margin-bottom:36px}
 .final .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.final .note{margin-top:18px;font-size:.9rem;color:var(--muted)}
+.final .btn-ghost{color:#F2EFFA;border-color:rgba(242,239,250,.4)}
+.final .btn-ghost:hover{border-color:#F2EFFA}
+.final .btn-ghost .ic{color:#F2EFFA}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line-soft);padding:44px 0 56px;font-size:.85rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer b{color:var(--text);font-weight:600}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--text)}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .typing i{animation:none;opacity:.5}
   .live .dot{animation:none}
-  .hero .btns .btn,.hero .btns .btn::after{animation:none}
   *{transition:none!important}
 }
 </style>
@@ -367,7 +365,10 @@ footer b{color:var(--text);font-weight:600}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top">Level<em>UP</em></a>
+    <a class="logo" href="#top" aria-label="Level UP — на главную">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFD500"/><path d="M10 8v13h9v3H7V8z" fill="#1A1430"/><path d="M17 8h8l-8 8V8z" fill="#6B3FE4"/></svg>
+      Level<em>UP</em>
+    </a>
     <div class="links">
       <a href="#how">Как работает</a>
       <a href="#price">Тарифы</a>
@@ -397,10 +398,11 @@ footer b{color:var(--text);font-weight:600}
       <p class="eyebrow">
         <span class="yc-lockup" aria-label="YClients">
           <svg width="17" height="17" viewBox="0 0 30.2268 30.2295" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 9.03079C0 5.87139 4.09993e-06 4.28999 0.615364 3.08456C1.15654 2.02243 2.01973 1.15925 3.08186 0.618067C4.28898 0.00270741 5.86867 0.00270589 9.02808 0.00270589H21.1987C24.3581 0.00270589 25.9395 0.00270741 27.1449 0.618067C28.2071 1.15925 29.0703 2.02243 29.6114 3.08456C30.2268 4.29168 30.2268 5.87139 30.2268 9.03079V21.2014C30.2268 24.3608 30.2268 25.9422 29.6114 27.1477C29.0703 28.2098 28.2071 29.073 27.1449 29.6142C25.9378 30.2295 24.3581 30.2295 21.1987 30.2295H9.02808C5.86867 30.2295 4.28729 30.2295 3.08186 29.6142C2.01973 29.073 1.15654 28.2098 0.615364 27.1477C4.09993e-06 25.9405 0 24.3608 0 21.2014V9.03079Z" fill="#FFCB00"/><path d="M23.1465 7.58245H17.6993C17.2879 7.58245 16.9052 7.78981 16.681 8.13543L9.59845 18.9995C9.33545 19.4024 9.33545 19.9217 9.59676 20.3246L12.2841 24.4736C12.5825 24.9339 13.2552 24.9339 13.5536 24.4736L23.7804 8.75078C24.1074 8.2467 23.7467 7.58245 23.1465 7.58245Z" fill="#262626"/><path d="M10.7162 13.3671L13.766 8.75781C14.0981 8.25541 13.739 7.58441 13.1355 7.58441H7.09484C6.49465 7.58441 6.13386 8.24866 6.46093 8.75275L9.45006 13.362C9.74678 13.8189 10.4144 13.8223 10.7162 13.3671Z" fill="#262626"/></svg>
-          <svg class="yc-word" height="10" viewBox="36.5 0 95.5 27.2" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M75.9904 7.83695H72.9507V21.6008H75.9904V7.83695Z" fill="currentColor"/><path d="M47.6923 7.83695L43.7776 15.6815L40.0922 7.83695H36.5821L42.004 19.3568L38.0472 27.1053H41.5842L51.2563 7.83695H47.6923Z" fill="currentColor"/><path d="M69.9935 0.00270589H66.9825V21.601H69.9935V0.00270589Z" fill="currentColor"/><path d="M58.0557 10.425C58.87 10.4301 59.6658 10.6627 60.3536 11.096C61.0415 11.5293 61.5945 12.1446 61.9519 12.8729H65.0742C64.6578 11.3388 63.744 9.98497 62.4745 9.024C61.205 8.06303 59.6506 7.54714 58.0557 7.56063C54.0753 7.56063 50.9243 10.7824 50.9243 14.7173C50.9243 18.6523 54.0753 21.8741 58.0557 21.8741C61.4545 21.8741 64.2464 19.561 65.0759 16.3965H61.9536C61.6164 17.1468 61.0701 17.784 60.3789 18.2325C59.6877 18.6809 58.8818 18.9237 58.0574 18.9288C55.7629 18.9288 53.8005 17.0018 53.8005 14.7173C53.8005 12.4329 55.7629 10.425 58.0574 10.425H58.0557Z" fill="currentColor"/><path d="M74.4715 2.35943C73.3655 2.35943 72.5647 3.18553 72.5647 4.23248C72.5647 5.27944 73.3655 6.21344 74.4715 6.21344C75.5775 6.21344 76.3783 5.30473 76.3783 4.23248C76.3783 3.98465 76.3311 3.73851 76.235 3.50754C76.1389 3.27826 75.9989 3.0692 75.8202 2.89555C75.6432 2.7219 75.4308 2.58366 75.1998 2.49093C74.9688 2.39821 74.721 2.35438 74.4715 2.35943Z" fill="currentColor"/><path d="M112.582 3.43352H109.596V18.6017C109.596 20.4191 111.005 21.601 112.691 21.601H117.031V18.627H113.403C113.185 18.627 112.978 18.541 112.823 18.3876C112.669 18.2342 112.583 18.0268 112.583 17.811V10.8094H117.032V7.83545H112.583V3.43183L112.582 3.43352Z" fill="currentColor"/><path d="M81.392 13.1495C81.9821 11.5277 83.5298 10.4251 85.445 10.4251C87.3602 10.4251 88.8556 11.5277 89.4625 13.1495H81.3903H81.392ZM85.445 7.56242C83.4 7.56242 81.6314 8.2233 80.222 9.62766C78.9829 11.0051 78.3034 12.7904 78.3119 14.6382C78.3119 16.6192 79.0301 18.4922 80.3012 19.7853C81.655 21.0514 83.4522 21.8775 85.4416 21.8775C87.431 21.8775 89.2552 21.0514 90.6376 19.7027C91.2462 19.1244 91.634 18.4636 92.0201 17.6661L88.483 17.747C87.7092 18.5462 86.6875 18.9575 85.445 18.9575C84.2025 18.9575 83.1791 18.5731 82.4339 17.774C81.9096 17.2632 81.5269 16.6259 81.3229 15.9246H92.5208L92.5309 15.6852C92.5596 15.3868 92.6034 14.9754 92.6034 14.6298C92.6 10.56 89.5047 7.55905 85.445 7.55905V7.56242Z" fill="currentColor"/><path d="M101.333 7.56234C100.057 7.56234 98.8481 7.92312 97.9343 8.78968V7.83883H94.9486V21.6027H97.9309V13.6755C97.9309 11.9103 99.2578 10.3728 100.999 10.3728C102.741 10.3728 104.15 11.885 104.15 13.6755V21.6027H107.136V13.4512C107.138 10.0406 104.761 7.56402 101.333 7.56402V7.56234Z" fill="currentColor"/><path d="M127.78 13.2087H123.464C123.152 13.2003 122.857 13.0705 122.64 12.8496C122.422 12.6271 122.301 12.3287 122.301 12.0185C122.301 11.7083 122.422 11.4099 122.64 11.1873C122.857 10.9648 123.154 10.835 123.464 10.8282H131.197V7.83234H123.464C122.345 7.83234 121.272 8.27574 120.482 9.06306C119.691 9.85039 119.246 10.9193 119.246 12.0336C119.246 13.148 119.691 14.2169 120.482 15.0042C121.272 15.7916 122.345 16.235 123.464 16.235H127.78C127.937 16.2316 128.092 16.2602 128.235 16.3176C128.38 16.3749 128.512 16.4625 128.623 16.5721C128.733 16.6817 128.82 16.8132 128.878 16.9565C128.937 17.0998 128.965 17.2549 128.962 17.41C128.962 17.7253 128.837 18.0271 128.616 18.2513C128.395 18.4755 128.095 18.607 127.78 18.6155H119.796V21.6113H127.78C128.899 21.6113 129.972 21.1679 130.764 20.3806C131.555 19.5933 132 18.5244 132 17.41C132 16.2956 131.555 15.2268 130.764 14.4394C129.973 13.6521 128.899 13.2087 127.78 13.2087Z" fill="currentColor"/></svg>
+          <svg class="yc-word" height="12" viewBox="36.5 0 95.5 27.2" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M75.9904 7.83695H72.9507V21.6008H75.9904V7.83695Z" fill="currentColor"/><path d="M47.6923 7.83695L43.7776 15.6815L40.0922 7.83695H36.5821L42.004 19.3568L38.0472 27.1053H41.5842L51.2563 7.83695H47.6923Z" fill="currentColor"/><path d="M69.9935 0.00270589H66.9825V21.601H69.9935V0.00270589Z" fill="currentColor"/><path d="M58.0557 10.425C58.87 10.4301 59.6658 10.6627 60.3536 11.096C61.0415 11.5293 61.5945 12.1446 61.9519 12.8729H65.0742C64.6578 11.3388 63.744 9.98497 62.4745 9.024C61.205 8.06303 59.6506 7.54714 58.0557 7.56063C54.0753 7.56063 50.9243 10.7824 50.9243 14.7173C50.9243 18.6523 54.0753 21.8741 58.0557 21.8741C61.4545 21.8741 64.2464 19.561 65.0759 16.3965H61.9536C61.6164 17.1468 61.0701 17.784 60.3789 18.2325C59.6877 18.6809 58.8818 18.9237 58.0574 18.9288C55.7629 18.9288 53.8005 17.0018 53.8005 14.7173C53.8005 12.4329 55.7629 10.425 58.0574 10.425H58.0557Z" fill="currentColor"/><path d="M74.4715 2.35943C73.3655 2.35943 72.5647 3.18553 72.5647 4.23248C72.5647 5.27944 73.3655 6.21344 74.4715 6.21344C75.5775 6.21344 76.3783 5.30473 76.3783 4.23248C76.3783 3.98465 76.3311 3.73851 76.235 3.50754C76.1389 3.27826 75.9989 3.0692 75.8202 2.89555C75.6432 2.7219 75.4308 2.58366 75.1998 2.49093C74.9688 2.39821 74.721 2.35438 74.4715 2.35943Z" fill="currentColor"/><path d="M112.582 3.43352H109.596V18.6017C109.596 20.4191 111.005 21.601 112.691 21.601H117.031V18.627H113.403C113.185 18.627 112.978 18.541 112.823 18.3876C112.669 18.2342 112.583 18.0268 112.583 17.811V10.8094H117.032V7.83545H112.583V3.43183L112.582 3.43352Z" fill="currentColor"/><path d="M81.392 13.1495C81.9821 11.5277 83.5298 10.4251 85.445 10.4251C87.3602 10.4251 88.8556 11.5277 89.4625 13.1495H81.3903H81.392ZM85.445 7.56242C83.4 7.56242 81.6314 8.2233 80.222 9.62766C78.9829 11.0051 78.3034 12.7904 78.3119 14.6382C78.3119 16.6192 79.0301 18.4922 80.3012 19.7853C81.655 21.0514 83.4522 21.8775 85.4416 21.8775C87.431 21.8775 89.2552 21.0514 90.6376 19.7027C91.2462 19.1244 91.634 18.4636 92.0201 17.6661L88.483 17.747C87.7092 18.5462 86.6875 18.9575 85.445 18.9575C84.2025 18.9575 83.1791 18.5731 82.4339 17.774C81.9096 17.2632 81.5269 16.6259 81.3229 15.9246H92.5208L92.5309 15.6852C92.5596 15.3868 92.6034 14.9754 92.6034 14.6298C92.6 10.56 89.5047 7.55905 85.445 7.55905V7.56242Z" fill="currentColor"/><path d="M101.333 7.56234C100.057 7.56234 98.8481 7.92312 97.9343 8.78968V7.83883H94.9486V21.6027H97.9309V13.6755C97.9309 11.9103 99.2578 10.3728 100.999 10.3728C102.741 10.3728 104.15 11.885 104.15 13.6755V21.6027H107.136V13.4512C107.138 10.0406 104.761 7.56402 101.333 7.56402V7.56234Z" fill="currentColor"/><path d="M127.78 13.2087H123.464C123.152 13.2003 122.857 13.0705 122.64 12.8496C122.422 12.6271 122.301 12.3287 122.301 12.0185C122.301 11.7083 122.422 11.4099 122.64 11.1873C122.857 10.9648 123.154 10.835 123.464 10.8282H131.197V7.83234H123.464C122.345 7.83234 121.272 8.27574 120.482 9.06306C119.691 9.85039 119.246 10.9193 119.246 12.0336C119.246 13.148 119.691 14.2169 120.482 15.0042C121.272 15.7916 122.345 16.235 123.464 16.235H127.78C127.937 16.2316 128.092 16.2602 128.235 16.3176C128.38 16.3749 128.512 16.4625 128.623 16.5721C128.733 16.6817 128.82 16.8132 128.878 16.9565C128.937 17.0998 128.965 17.2549 128.962 17.41C128.962 17.7253 128.837 18.0271 128.616 18.2513C128.395 18.4755 128.095 18.607 127.78 18.6155H119.796V21.6113H127.78C128.899 21.6113 129.972 21.1679 130.764 20.3806C131.555 19.5933 132 18.5244 132 17.41C132 16.2956 131.555 15.2268 130.764 14.4394C129.973 13.6521 128.899 13.2087 127.78 13.2087Z" fill="currentColor"/></svg>
         </span>
         <span class="yc-sep"></span>
-        Автоматизация только для салонов на этой платформе
+        <span class="yc-tail">Автоматизация только для салонов на этой платформе</span>
+        <span class="yc-tail-m">Только для салонов на YClients</span>
       </p>
       <h1>Автоматизируйте запись и перестаньте терять клиентов</h1>
       <p class="sub">ИИ-администратор отвечает гостям в WhatsApp, Telegram и MAX за 10 секунд, уточняет услугу, мастера и время и создаёт запись прямо в ваш журнал YClients. Напоминания снижают неявки.</p>
@@ -414,8 +416,6 @@ footer b{color:var(--text);font-weight:600}
           Заказать звонок
         </button>
       </div>
-      <p class="cta-callout">Демо <em>бесплатно</em> · Консультация <em>24/7</em></p>
-      <p class="cta-tagline">Поднимай свой уровень вместе с <b>Level UP</b></p>
       <ul class="hero-list">
         <li>Отвечает 24/7, без выходных и обедов</li>
         <li>WhatsApp, Telegram и MAX</li>
@@ -426,7 +426,7 @@ footer b{color:var(--text);font-weight:600}
 
     <div class="chat" id="chat" aria-label="Пример диалога с ботом салона">
       <div class="chat-head">
-        <div class="chat-ava">ММ</div>
+        <div class="chat-ava">М</div>
         <div>
           <b>Маомао · бот салона</b>
           <small>онлайн</small>
@@ -445,11 +445,16 @@ footer b{color:var(--text);font-weight:600}
 
 <!-- ============ ПОЛОСА ЦИФР ============ -->
 <section class="stats" aria-label="Ключевые цифры">
-  <div class="wrap">
+  <div class="wrap grid">
     <div class="stat"><b>10 сек</b><span>средний ответ клиенту</span></div>
     <div class="stat"><b>24/7/365</b><span>без выходных и обедов</span></div>
     <div class="stat"><b>3</b><span>мессенджера: WhatsApp, Telegram, MAX</span></div>
     <div class="stat"><b>24 ч и 2 ч</b><span>напоминания до визита</span></div>
+  </div>
+  <div class="wrap trust">
+    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Официальный API YClients</span>
+    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Данные под 152-ФЗ, пароль не храним</span>
+    <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Уже работает в живых салонах</span>
   </div>
 </section>
 
@@ -460,18 +465,12 @@ footer b{color:var(--text);font-weight:600}
     <h2>Напишите боту, который прямо сейчас работает в салоне</h2>
     <p class="lede">Это не презентация: тот же бот отвечает гостям работающего салона «Маомао». Спросите услугу, время или мастера — он ответит как настоящий администратор.</p>
     <div class="btns">
-      <!-- ЗАГЛУШКА: заменить href на ссылку TG-бота Маомао -->
-      <a class="btn btn-dark" href="#" target="_blank" rel="noopener">
+      <a class="btn btn-primary" href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">
         <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.51 8.9 19.1c.36 0 .7-.15.96-.42l2.3-2.2 4.76 3.48c.87.48 1.5.23 1.72-.8l3.12-14.6c.28-1.3-.47-1.8-1.33-1.5L1.6 9.4c-1.27.5-1.25 1.2-.22 1.5l4.66 1.45L18.3 5.3c.5-.33.96-.15.58.18L9.04 15.5z"/></svg>
         Попробовать бота бесплатно
       </a>
-      <!-- ЗАГЛУШКА: заменить href на ссылку MAX-бота Маомао -->
-      <a class="btn btn-line" href="#" target="_blank" rel="noopener">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v11H8l-4 3.5V6z" stroke-linejoin="round"/><path d="M8 10.5h8M8 13.5h5" stroke-linecap="round"/></svg>
-        Написать в MAX
-      </a>
     </div>
-    <p class="note">Демо-режим: номер телефона бот не спрашивает, записей не создаёт.</p>
+    <p class="note">Демо-режим: номер телефона бот не спрашивает, записей не создаёт. MAX и WhatsApp подключаем вашему салону на тарифе.</p>
   </div>
 </section>
 
@@ -556,6 +555,7 @@ footer b{color:var(--text);font-weight:600}
       <span>Косметология</span>
       <span>Брови и ресницы</span>
       <span>Парикмахерские</span>
+      <span>Тату и пирсинг</span>
       <span>Сети из 2–3 филиалов</span>
     </div>
   </div>
@@ -574,6 +574,7 @@ footer b{color:var(--text);font-weight:600}
       <div class="feat"><b>Ответы на отзывы</b><p>ИИ отвечает от имени салона, плохие — в первую очередь.</p></div>
       <div class="feat"><b>Допродажи</b><p>Подходящие услуги в диалоге и напоминаниях.</p></div>
       <div class="feat"><b>Отчёт владельцу</b><p>Загрузка мастеров, неявки, повторные визиты — без Excel.</p></div>
+      <div class="feat"><b>Человек на подхвате</b><p>ИИ не понял гостя — диалог сразу передаётся сотруднику салона.</p></div>
       <div class="feat feat-accent"><b>И другое</b><p>Спросите — скорее всего, умеет. Если нет, добавим в сценарий под ваш салон.</p></div>
     </div>
   </div>
@@ -617,7 +618,7 @@ footer b{color:var(--text);font-weight:600}
       <small>салон красоты, клиент Level UP с осени 2026</small>
       <ul>
         <li>Полный цикл записи из мессенджеров в YClients — от первого сообщения до подтверждения</li>
-        <li>Автоподтверждения и напоминания перед визитом</li>
+        <li>Автоподтверждения, напоминания и лист ожидания перед визитом</li>
         <li>Отчёт владельцу: записи, загрузка мастеров, касания с клиентами</li>
         <li>Диалог из блока выше — реальный сценарий этого салона</li>
       </ul>
@@ -635,17 +636,17 @@ footer b{color:var(--text);font-weight:600}
       <div class="p-row">
         <div class="p-name"><b>Старт</b><span class="leader"></span><span class="p-price">15 000 ₽<small>/мес</small></span></div>
         <p class="p-desc">Подключение ИИ-администратора, запись клиентов из мессенджера, напоминания о визите.</p>
-        <div class="p-act"><button class="btn btn-primary btn-sm" type="button" data-consult>Подключить: Старт</button></div>
+        <div class="p-act"><button class="btn btn-primary btn-sm" type="button" data-consult data-plan="Старт, 15 000 ₽/мес">Подключить: Старт</button></div>
       </div>
       <div class="p-row hot">
-        <div class="p-name"><b>Стандарт</b><span class="leader"></span><span class="p-price">30 000 ₽<small>/мес</small></span></div>
-        <p class="p-desc"><em>Выбирают чаще всего.</em> Все три мессенджера, автозаполнение окошек из листа ожидания, ответы на отзывы, отчёты владельцу.</p>
-        <div class="p-act"><button class="btn btn-primary btn-sm" type="button" data-consult>Подключить: Стандарт</button></div>
+        <div class="p-name"><b>Стандарт</b><span class="p-badge">Выбирают чаще всего</span><span class="leader"></span><span class="p-price">30 000 ₽<small>/мес</small></span></div>
+        <p class="p-desc">Все три мессенджера, автозаполнение окошек из листа ожидания, ответы на отзывы, отчёты владельцу.</p>
+        <div class="p-act"><button class="btn btn-primary btn-sm" type="button" data-consult data-plan="Стандарт, 30 000 ₽/мес">Подключить: Стандарт</button></div>
       </div>
       <div class="p-row">
         <div class="p-name"><b>Бизнес</b><span class="leader"></span><span class="p-price">50 000 ₽<small>/мес</small></span></div>
         <p class="p-desc">Всё из «Стандарта» плюс ИИ-маркетолог: контент и акции, скрипты администратора, разбор метрик, чек-лист владельца.</p>
-        <div class="p-act"><button class="btn btn-primary btn-sm" type="button" data-consult>Подключить: Бизнес</button></div>
+        <div class="p-act"><button class="btn btn-primary btn-sm" type="button" data-consult data-plan="Бизнес, 50 000 ₽/мес">Подключить: Бизнес</button></div>
       </div>
       <div class="p-addon">
         <span>Голосовой ассистент — запись голосовыми сообщениями</span>
@@ -721,21 +722,15 @@ footer b{color:var(--text);font-weight:600}
     <h2>Напиши нам — ответим в течение минуты</h2>
     <p class="lede">Соберём демо на ваших услугах и мастерах из YClients. Без звонков и презентаций на 40 слайдов.</p>
     <div class="btns">
-      <a class="btn btn-primary" href="https://t.me/First_connect_levelup_bot" target="_blank" rel="noopener">
+      <a class="btn btn-primary" href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">
         <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.51 8.9 19.1c.36 0 .7-.15.96-.42l2.3-2.2 4.76 3.48c.87.48 1.5.23 1.72-.8l3.12-14.6c.28-1.3-.47-1.8-1.33-1.5L1.6 9.4c-1.27.5-1.25 1.2-.22 1.5l4.66 1.45L18.3 5.3c.5-.33.96-.15.58.18L9.04 15.5z"/></svg>
         Telegram
-      </a>
-      <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v11H8l-4 3.5V6z" stroke-linejoin="round"/><path d="M8 10.5h8M8 13.5h5" stroke-linecap="round"/></svg>
-        MAX
       </a>
       <button class="btn btn-ghost" type="button" data-consult>
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
         Заказать звонок
       </button>
     </div>
-    <p class="cta-callout">Консультация по продукту <em>24/7</em> · Звонок — в течение часа в рабочее время</p>
-    <p class="cta-tagline">Поднимай свой уровень вместе с <b>Level UP</b></p>
   </div>
 </section>
 
@@ -747,14 +742,9 @@ footer b{color:var(--text);font-weight:600}
     <h3 id="cmodal-title">Консультация по продукту</h3>
     <p class="cmodal-sub">Наши агенты на связи 24/7. Выберите, где удобнее общаться:</p>
     <div class="cmodal-bots">
-      <a class="btn btn-primary" href="https://t.me/First_connect_levelup_bot" target="_blank" rel="noopener">
+      <a class="btn btn-primary" href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">
         <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.51 8.9 19.1c.36 0 .7-.15.96-.42l2.3-2.2 4.76 3.48c.87.48 1.5.23 1.72-.8l3.12-14.6c.28-1.3-.47-1.8-1.33-1.5L1.6 9.4c-1.27.5-1.25 1.2-.22 1.5l4.66 1.45L18.3 5.3c.5-.33.96-.15.58.18L9.04 15.5z"/></svg>
         Бот Telegram
-      </a>
-      <!-- ЗАГЛУШКА: заменить href на ссылку MAX-бота консультаций по продуктам -->
-      <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v11H8l-4 3.5V6z" stroke-linejoin="round"/><path d="M8 10.5h8M8 13.5h5" stroke-linecap="round"/></svg>
-        Бот MAX
       </a>
     </div>
     <div class="cmodal-div"><span>или</span></div>
@@ -762,7 +752,7 @@ footer b{color:var(--text);font-weight:600}
     <p class="cmodal-callnote">Перезвоним в течение часа в рабочее время.</p>
     <form class="cmodal-form" id="cform" novalidate>
       <input type="text" name="name" placeholder="Ваше имя" required maxlength="120" autocomplete="name">
-      <input type="tel" name="phone" placeholder="Телефон для звонка" required maxlength="40" autocomplete="tel">
+      <input type="tel" name="phone" placeholder="+7 900 000-00-00" required maxlength="40" autocomplete="tel" inputmode="tel">
       <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-primary" type="submit" id="cform-btn">Перезвоните мне</button>
       <p class="cmodal-err" id="cform-err" hidden></p>
@@ -776,15 +766,16 @@ footer b{color:var(--text);font-weight:600}
   <div class="wrap">
     <div>
       <b>Level UP</b> — автоматизация салонов на YClients<br>
+      Написать: <a href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">Telegram @levelup_mark_bot</a> — ответим в течение минуты<br>
       Кургаев Михаил Владимирович, самозанятый (НПД)<br>
       ИНН 165049818647
     </div>
     <div style="align-self:flex-end">
       Обработка данных — через официальный API YClients, 152-ФЗ<br>
-      <a href="/privacy" style="color:var(--muted)">Политика</a> ·
-      <a href="/terms" style="color:var(--muted)">Соглашение</a> ·
-      <a href="/consent" style="color:var(--muted)">Согласие на обработку ПДн</a> ·
-      <a href="/cookies" style="color:var(--muted)">Cookie</a>
+      <a href="/privacy">Политика</a> ·
+      <a href="/terms">Соглашение</a> ·
+      <a href="/consent">Согласие на обработку ПДн</a> ·
+      <a href="/cookies">Cookie</a>
     </div>
   </div>
 </footer>
@@ -828,7 +819,7 @@ footer b{color:var(--text);font-weight:600}
   setTimeout(start,600); // страховка
 })();
 
-// мобильное меню (бургер)
+// мобильное меню (бургер, фуллскрин + блокировка скролла)
 (function(){
   var burger=document.getElementById('burger'),menu=document.getElementById('mmenu');
   if(!burger||!menu)return;
@@ -837,6 +828,7 @@ footer b{color:var(--text);font-weight:600}
     burger.classList.remove('x');
     burger.setAttribute('aria-expanded','false');
     burger.setAttribute('aria-label','Открыть меню');
+    document.body.classList.remove('no-scroll');
   };
   burger.addEventListener('click',function(){
     var open=!menu.classList.contains('open');
@@ -845,34 +837,68 @@ footer b{color:var(--text);font-weight:600}
       burger.classList.add('x');
       burger.setAttribute('aria-expanded','true');
       burger.setAttribute('aria-label','Закрыть меню');
+      document.body.classList.add('no-scroll');
     }else{close();}
   });
   menu.addEventListener('click',function(e){if(e.target.closest('a,button'))close();});
   window.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 
-// модалка «Консультация»: боты + заявка на звонок
+// модалка «Консультация»: бот + заявка на звонок, план тарифа в лиде
 (function(){
   var m=document.getElementById('cmodal');
   if(!m)return;
   var form=document.getElementById('cform'),btn=document.getElementById('cform-btn'),
-      err=document.getElementById('cform-err'),ok=document.getElementById('cform-ok');
-  var open=function(){m.hidden=false;document.body.style.overflow='hidden';};
-  var close=function(){m.hidden=true;document.body.style.overflow='';};
-  document.querySelectorAll('[data-consult]').forEach(function(b){b.addEventListener('click',open);});
+      err=document.getElementById('cform-err'),ok=document.getElementById('cform-ok'),
+      sub=document.querySelector('.cmodal-sub'),card=m.querySelector('.cmodal-card');
+  var plan='',lastFocus=null;
+  var focusables=function(){
+    return Array.prototype.filter.call(card.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden])'),function(el){return el.offsetParent!==null;});
+  };
+  var open=function(src){
+    plan=src&&src.getAttribute('data-plan')||'';
+    if(plan){
+      sub.textContent='Тариф «'+plan.split(',')[0]+'» — '+plan.split(',')[1].trim()+'. Оставьте телефон, перезвоним и подключим.';
+    }else{
+      sub.textContent='Наши агенты на связи 24/7. Выберите, где удобнее общаться:';
+    }
+    lastFocus=document.activeElement;
+    m.hidden=false;
+    document.body.classList.add('no-scroll');
+    var f=focusables();if(f.length)f[0].focus();
+  };
+  var close=function(){
+    m.hidden=true;
+    document.body.classList.remove('no-scroll');
+    if(lastFocus)lastFocus.focus();
+  };
+  document.querySelectorAll('[data-consult]').forEach(function(b){b.addEventListener('click',function(){open(b);});});
   m.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close();});
-  window.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('keydown',function(e){
+    if(m.hidden)return;
+    if(e.key==='Escape')close();
+    if(e.key==='Tab'){
+      var f=focusables();
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
 
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=form.elements.name.value.trim(),phone=form.elements.phone.value.trim();
+    var digits=phone.replace(/\D/g,'');
     err.hidden=true;
-    if(!name||!phone){err.textContent='Укажите имя и телефон';err.hidden=false;return;}
+    if(!name){err.textContent='Укажите имя';err.hidden=false;return;}
+    if(!phone||digits.length<11){err.textContent='Телефон — минимум 11 цифр, например +7 900 000-00-00';err.hidden=false;return;}
     btn.disabled=true;btn.textContent='Отправляем…';
+    var msg=plan?('Заявка с сайта: тариф «'+plan+'» (кнопка «Консультация»)'):'Заявка на звонок с сайта (кнопка «Консультация»)';
     fetch('/api/leads/public',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:name,phone:phone,company:form.elements.company.value||'',message:'Заявка на звонок с сайта (кнопка «Консультация»)'})
+      body:JSON.stringify({name:name,phone:phone,company:form.elements.company.value||'',message:msg})
     }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
       .then(function(res){
         if(res.ok&&res.d.ok!==false){
@@ -892,10 +918,12 @@ footer b{color:var(--text);font-weight:600}
 
 <!-- cookie banner -->
 <style>
-.ckbn{position:fixed;left:16px;right:16px;bottom:16px;z-index:120;max-width:720px;margin:0 auto;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.85rem;color:var(--muted);box-shadow:0 12px 32px rgba(26,20,48,.25)}
+.ckbn{position:fixed;left:16px;right:16px;bottom:16px;z-index:105;max-width:720px;margin:0 auto;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-card);padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.85rem;color:var(--muted);box-shadow:0 12px 32px rgba(26,20,48,.25)}
 .ckbn a{color:var(--iris)}
-.ckbn button{font-family:var(--font-body);font-size:.85rem;font-weight:600;color:#FFFFFF;background:var(--iris);border:0;border-radius:9px;padding:9px 18px;cursor:pointer}
+.ckbn button{font-family:var(--font-body);font-size:.85rem;font-weight:600;color:#1A1430;background:var(--sun);border:0;border-radius:var(--r-pill);padding:9px 20px;cursor:pointer}
+.ckbn button:hover{background:var(--sun-deep)}
 .ckbn[hidden]{display:none!important}
+@media(max-width:600px){.ckbn{padding:12px 14px;gap:10px}}
 </style>
 <div class="ckbn" id="ckbn" hidden>
   <span>Мы используем только технические cookie для работы сайта и личного кабинета. Без аналитики и рекламы. <a href="/cookies">Подробнее</a></span>
@@ -907,7 +935,15 @@ footer b{color:var(--text);font-weight:600}
   try{ok=localStorage.getItem('lu_cookie_ok')==='1';}catch(e){}
   if(ok)return;
   var b=document.getElementById('ckbn');
-  b.hidden=false;
+  var shown=false;
+  var show=function(){
+    if(shown)return;shown=true;
+    b.hidden=false;
+    window.removeEventListener('scroll',show);
+  };
+  // не накрываем CTA первого экрана: показываем после скролла или через 8 секунд
+  window.addEventListener('scroll',show,{passive:true});
+  setTimeout(show,8000);
   document.getElementById('ckbn-ok').addEventListener('click',function(){
     b.hidden=true;
     try{localStorage.setItem('lu_cookie_ok','1');}catch(e){}
