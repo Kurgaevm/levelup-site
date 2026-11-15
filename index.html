@@ -57,16 +57,17 @@ a{color:var(--iris)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--iris);outline-offset:3px;border-radius:4px}
 
 /* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+body>nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+body>nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+footer nav{position:static;background:transparent;border-bottom:none;backdrop-filter:none}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.02em;color:var(--text);text-decoration:none;white-space:nowrap}
 .logo em{font-style:normal;color:var(--iris)}
 .logo svg{flex:none}
-nav .links{display:flex;gap:28px;align-items:center}
-nav .links a{color:var(--muted);text-decoration:none;font-size:.925rem}
-nav .links a:hover{color:var(--text)}
-nav .links a.btn-primary,.mmenu a.btn-primary{color:var(--btn-text)}
-nav .links a.btn:hover,.mmenu a.btn:hover{color:var(--btn-text)}
+body>nav .links{display:flex;gap:28px;align-items:center}
+body>nav .links a{color:var(--muted);text-decoration:none;font-size:.925rem}
+body>nav .links a:hover{color:var(--text)}
+body>nav .links a.btn-primary,.mmenu a.btn-primary{color:var(--btn-text)}
+body>nav .links a.btn:hover,.mmenu a.btn:hover{color:var(--btn-text)}
 /* burger (мобильное меню) */
 .burger{display:none;background:none;border:0;cursor:pointer;padding:13px;margin:-13px;flex:none}
 .burger span{display:block;width:22px;height:2px;border-radius:2px;background:var(--text);margin:5px 0;transition:transform .25s ease,opacity .25s ease}
@@ -80,8 +81,8 @@ nav .links a.btn:hover,.mmenu a.btn:hover{color:var(--btn-text)}
 .mmenu .btn{width:100%;justify-content:center}
 .mmenu button.btn{border-bottom:none;margin:2px 0 4px;color:var(--text)}
 @media(max-width:760px){
-  nav .links a:not(.nav-cta){display:none}
-  nav .links .ghost-cta{display:none}
+  body>nav .links a:not(.nav-cta){display:none}
+  body>nav .links .ghost-cta{display:none}
   .burger{display:block}
 }
 
@@ -352,12 +353,18 @@ details p{color:var(--muted);font-size:.975rem;padding:0 0 24px;max-width:38em}
 .final .btn-ghost{color:#F2EFFA;border-color:rgba(242,239,250,.4)}
 .final .btn-ghost:hover{border-color:#F2EFFA}
 .final .btn-ghost .ic{color:#F2EFFA}
+.f-contacts{display:flex;justify-content:center;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:30px}
+.fc{display:inline-flex;align-items:center;gap:9px;color:#F2EFFA;text-decoration:none;font-size:1rem;font-weight:500;transition:color .2s ease}
+.fc:hover{color:#FFD500}
+.fc svg{width:19px;height:19px;flex:none}
 
 /* ---------- footer (тёмный, по образцу aipiebeauty) ---------- */
 footer{background:#110C22;color:#F2EFFA;padding:58px 0 30px}
 footer a{color:rgba(242,239,250,.62);text-decoration:none;transition:color .2s ease}
 footer a:hover{color:#FFFFFF}
 .f-top{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+.f-top>nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){.f-top{justify-content:center}.f-top>nav{justify-content:center}}
 .f-mark{display:inline-flex;align-items:center;gap:13px;color:#F2EFFA}
 .f-mark span{font-family:var(--font-display);font-weight:700;font-size:1.65rem;letter-spacing:.02em}
 .f-mark em{font-style:normal;color:#A78BFA}
@@ -389,7 +396,6 @@ footer a:hover{color:#FFFFFF}
       Level<em>UP</em>
     </a>
     <div class="links">
-      <a href="#start">Тариф «Старт»</a>
       <a href="#price">Тарифы</a>
       <a href="#case">Кейс</a>
       <a href="#faq">Вопросы</a>
@@ -402,7 +408,6 @@ footer a:hover{color:#FFFFFF}
   </div>
 </nav>
 <div class="mmenu" id="mmenu">
-  <a href="#start">Тариф «Старт»</a>
   <a href="#price">Тарифы</a>
   <a href="#case">Кейс</a>
   <a href="#faq">Вопросы</a>
@@ -758,6 +763,16 @@ footer a:hover{color:#FFFFFF}
         Заказать звонок
       </button>
     </div>
+    <div class="f-contacts">
+      <a class="fc" href="tel:+79930930196">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
+        8 993 093-01-96
+      </a>
+      <a class="fc" href="mailto:info@leveln8n.ru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        info@leveln8n.ru
+      </a>
+    </div>
   </div>
 </section>
 
@@ -800,7 +815,15 @@ footer a:hover{color:#FFFFFF}
         <svg width="38" height="38" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFD500"/><path d="M10 8v13h9v3H7V8z" fill="#1A1430"/><path d="M17 8h8l-8 8V8z" fill="#A78BFA"/></svg>
         <span>Level<em>UP</em></span>
       </a>
-      <nav aria-label="Поддержка">
+      <nav aria-label="Контакты и поддержка">
+        <a class="f-pill" href="tel:+79930930196">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
+          8 993 093-01-96
+        </a>
+        <a class="f-pill" href="mailto:info@leveln8n.ru">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+          info@leveln8n.ru
+        </a>
         <a class="f-pill" href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.2 3.2 11c-.8.3-.8 1.4 0 1.7l4.2 1.5 1.6 5c.2.7 1.1.9 1.6.3l2.4-2.6 4.5 3.3c.6.4 1.4.1 1.6-.6l2.9-13.3c.2-.8-.6-1.5-1.5-1.1Z"/><path d="m7.4 14.2 9.4-6.3-6.4 7.4-.6 4.2"/></svg>
           @levelup_mark_bot
