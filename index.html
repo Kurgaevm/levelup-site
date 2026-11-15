@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Level UP — ИИ-администратор салона на YClients</title>
-<meta name="description" content="Автоматизация только для салонов на YClients: бот отвечает клиенту в WhatsApp, Telegram, MAX и ВК за секунды и создаёт запись прямо в журнал. Напоминания снижают неявки. Показываем демо на данных вашего салона.">
+<meta name="description" content="Автоматизация только для салонов на YClients: бот отвечает клиенту в WhatsApp, Telegram, MAX, ВК и на Авито за секунды и создаёт запись прямо в журнал. Напоминания снижают неявки. Показываем демо на данных вашего салона.">
 <meta property="og:title" content="Level UP — ИИ-администратор салона на YClients">
-<meta property="og:description" content="Запись из мессенджеров в YClients 24/7. Напоминания, автозаполнение окошек, отчёты владельцу.">
+<meta property="og:description" content="Запись из мессенджеров и с Авито в YClients 24/7. Напоминания, автозаполнение окошек, отчёты владельцу.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leveln8n.ru/">
 <meta property="og:locale" content="ru_RU">
@@ -125,15 +125,16 @@ nav .links a.btn:hover,.mmenu a.btn:hover{color:var(--btn-text)}
 .btn .ic{width:19px;height:19px;flex:none}
 
 /* ---------- sections ---------- */
-section{padding:104px 0;border-top:1px solid var(--line-soft)}
-section:first-of-type{border-top:none}
+section{padding:104px 0}
 h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.3;margin-bottom:18px;letter-spacing:.005em}
 .lede{color:var(--muted);max-width:640px;margin-bottom:48px}
 @media(max-width:600px){section{padding:72px 0}}
 
 /* ---------- hero ---------- */
 .hero{padding:96px 0 104px}
-.hero .wrap{max-width:880px}
+.hero .wrap{max-width:1104px;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.hero-copy{min-width:0}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:44px}}
 .hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.05rem,4.4vw,3.35rem);line-height:1.2;letter-spacing:.005em;margin-bottom:22px;text-wrap:balance}
 .eyebrow{
   display:inline-flex;align-items:center;gap:9px;
@@ -145,12 +146,56 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 .eyebrow .yc-lockup svg{display:block}
 .eyebrow .yc-sep{width:1px;height:14px;background:rgba(107,63,228,.3);flex:none}
 .eyebrow .yc-tail-m{display:none}
-.hero .sub{color:var(--muted);font-size:1.1rem;max-width:38em;margin-bottom:36px}
+.hero .sub{color:var(--muted);font-size:1.1rem;max-width:34em;margin-bottom:36px}
 .hero .btns{display:flex;flex-wrap:wrap;gap:14px}
 .hero .trust{padding:30px 0 0}
-.hero-list{list-style:none;display:flex;flex-wrap:wrap;column-gap:9px;row-gap:8px;margin-top:30px;font-size:.85rem;color:var(--muted);line-height:1.5}
-.hero-list li{display:inline-flex;align-items:center}
-.hero-list li:not(:last-child)::after{content:'·';margin-left:9px;color:var(--iris);opacity:.6;font-weight:700}
+
+/* ---------- бегущая строка под hero ---------- */
+.mq{overflow:hidden;margin-top:52px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mqRun 40s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-set{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap}
+.mq-item{display:inline-flex;align-items:center;gap:11px;font-size:.92rem;color:var(--muted)}
+.mq-icons{display:inline-flex;align-items:center;gap:8px}
+.mq-icons svg{width:20px;height:20px;flex:none;display:block}
+.mq-item .ic-m{width:19px;height:19px;flex:none;color:var(--iris)}
+.mq-dot{width:5px;height:5px;border-radius:50%;background:var(--iris);opacity:.4;flex:none}
+@keyframes mqRun{to{transform:translateX(-50%)}}
+
+/* ---------- живая визуализация справа в hero ---------- */
+.hero-vis{position:relative;display:flex;justify-content:center;align-items:center;min-height:430px}
+.hv-ring{position:absolute;width:86%;aspect-ratio:1;border:1.5px dashed rgba(107,63,228,.3);border-radius:50%;animation:hvSpin 46s linear infinite}
+.hv-ring::after{content:'';position:absolute;inset:15%;border:1.5px dashed rgba(255,213,0,.55);border-radius:50%;animation:hvSpin 64s linear infinite reverse}
+@keyframes hvSpin{to{transform:rotate(360deg)}}
+.hv-chip{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:#FFFFFF;border:1px solid var(--line);border-radius:50%;box-shadow:0 12px 30px rgba(26,20,48,.15);animation:hvBob 5.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.hv-chip svg{width:23px;height:23px;display:block}
+@keyframes hvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.c-wa{top:1%;left:5%}
+.c-tg{top:5%;right:2%}
+.c-max{bottom:9%;right:-1%}
+.c-vk{bottom:-2%;left:23%}
+.c-av{top:44%;left:-3%}
+.jcard{position:relative;z-index:2;width:min(340px,88%);background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r-big);box-shadow:0 34px 80px rgba(26,20,48,.18);padding:18px 18px 14px;animation:hvFloat 7s ease-in-out infinite}
+@keyframes hvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.jcard-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.jbot{width:38px;height:38px;border-radius:12px;background:var(--iris);color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
+.jbot svg{width:20px;height:20px;display:block}
+.jtitle{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.jtitle b{font-size:.9rem}
+.jtitle small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.74rem}
+.jdot{width:7px;height:7px;border-radius:50%;background:#1FA35C;animation:pulse 1.6s ease-in-out infinite;flex:none}
+.jrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line-soft);font-size:.85rem;opacity:0;animation:jrIn 9.5s infinite;animation-delay:calc(.5s + var(--i)*.85s)}
+.jrow:last-of-type{border-bottom:none}
+.jt{font-family:var(--font-display);font-size:.72rem;color:var(--muted);width:46px;flex:none}
+.js{flex:1;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jok{width:20px;height:20px;border-radius:50%;background:rgba(23,138,80,.12);color:var(--ok-ink);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex:none}
+.jok-new{background:var(--sun);color:#1A1430}
+@keyframes jrIn{0%{opacity:0;transform:translateX(16px)}7%,80%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
+.jfoot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:.78rem;color:var(--muted)}
+.jfoot b{color:var(--text)}
+.jyc svg{width:16px;height:16px;display:block}
+@media(max-width:980px){.hero-vis{min-height:0;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){.hv-ring,.hv-chip,.jcard,.jrow{animation:none}.jrow{opacity:1}}
 
 /* ---------- полоса цифр под hero ---------- */
 .stats{padding:0}
@@ -177,6 +222,8 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 .biz-card:hover{border-color:var(--iris)}
 .biz-ic{width:48px;height:48px;border-radius:14px;background:#FFFFFF;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--iris);flex:none}
 .biz-note{margin-top:26px;color:var(--muted);font-size:.95rem;text-align:center}
+.biz-ic{transition:background .25s ease,border-color .25s ease,color .25s ease}
+.biz-card:hover .biz-ic{background:var(--iris);border-color:var(--iris);color:#FFFFFF}
 @media(max-width:880px){.biz-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.biz-grid{grid-template-columns:repeat(2,1fr)}}
 
@@ -218,22 +265,24 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 .live .note{font-size:.85rem;color:#5F5878}
 @media(max-width:600px){.live{padding:88px 0}}
 
-/* ---------- features: плитки «одна система» ---------- */
+/* ---------- features: плитки с тултипами «наведи — узнаешь больше» ---------- */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 20px}
+.feat{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 20px;transition:transform .25s ease,border-color .25s ease;outline:none}
+.feat:hover,.feat:focus-visible{transform:translateY(-3px);border-color:var(--iris)}
+.feat-ic{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:#FFFFFF;border:1px solid var(--line);color:var(--iris);margin-bottom:14px;flex:none;transition:background .25s ease,border-color .25s ease,color .25s ease}
+.feat-ic svg{width:21px;height:21px;display:block}
+.feat:hover .feat-ic,.feat:focus-visible .feat-ic,.feat.open .feat-ic{background:var(--iris);border-color:var(--iris);color:#FFFFFF}
 .feat b{font-weight:600;font-size:1.02rem;display:block;margin-bottom:5px}
 .feat p{color:var(--muted);font-size:.95rem}
+.feat-q{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:.75rem;font-weight:600;display:flex;align-items:center;justify-content:center;transition:all .22s ease;pointer-events:none}
+.feat:hover .feat-q,.feat:focus-visible .feat-q,.feat.open .feat-q{background:var(--sun);border-color:var(--sun);color:#1A1430;transform:rotate(10deg) scale(1.08)}
+.feat-tip{position:absolute;left:10px;right:10px;bottom:calc(100% + 13px);z-index:30;background:#17112B;color:#F2EFFA;border-radius:13px;padding:13px 15px;font-size:.85rem;line-height:1.55;text-align:left;box-shadow:0 22px 55px rgba(26,20,48,.38);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+.feat-tip::after{content:'';position:absolute;left:28px;bottom:-5px;width:11px;height:11px;background:#17112B;transform:rotate(45deg)}
+.feat:hover .feat-tip,.feat:focus-visible .feat-tip,.feat.open .feat-tip{opacity:1;transform:none}
 .feat-accent{background:rgba(107,63,228,.06);border-color:rgba(107,63,228,.35)}
 .feat-accent b{color:var(--iris)}
 @media(max-width:880px){.feats{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.feats{grid-template-columns:1fr}}
-
-/* ---------- benefits ---------- */
-.bens{max-width:720px}
-.ben{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
-.ben b{font-weight:600;white-space:nowrap}
-.ben span{color:var(--muted)}
-@media(max-width:560px){.ben{flex-direction:column;gap:2px;padding:18px 0}}
 
 /* ---------- case ---------- */
 .case{
@@ -304,12 +353,25 @@ details p{color:var(--muted);font-size:.975rem;padding:0 0 24px;max-width:38em}
 .final .btn-ghost:hover{border-color:#F2EFFA}
 .final .btn-ghost .ic{color:#F2EFFA}
 
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--line-soft);padding:44px 0 56px;font-size:.85rem;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer b{color:var(--text);font-weight:600}
-footer a{color:var(--muted)}
-footer a:hover{color:var(--text)}
+/* ---------- footer (тёмный, по образцу aipiebeauty) ---------- */
+footer{background:#110C22;color:#F2EFFA;padding:58px 0 30px}
+footer a{color:rgba(242,239,250,.62);text-decoration:none;transition:color .2s ease}
+footer a:hover{color:#FFFFFF}
+.f-top{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+.f-mark{display:inline-flex;align-items:center;gap:13px;color:#F2EFFA}
+.f-mark span{font-family:var(--font-display);font-weight:700;font-size:1.65rem;letter-spacing:.02em}
+.f-mark em{font-style:normal;color:#A78BFA}
+.f-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:var(--r-pill);color:#F2EFFA!important;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.9rem;transition:background .2s ease,box-shadow .2s ease}
+.f-pill:hover{background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+.f-pill svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.f-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:42px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1);font-size:.9rem;text-align:left}
+.f-t{display:block;margin-bottom:10px;font-weight:600;font-size:.85rem;color:#F2EFFA}
+.f-l{display:flex;flex-direction:column;gap:2px}
+.f-l a{padding:5px 0}
+.f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 28px;margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem;color:#8F86AD}
+.f-note{margin:12px 0 0;font-size:.78rem;color:#8F86AD}
+@media(max-width:760px){.f-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.f-cols{grid-template-columns:1fr}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -353,7 +415,7 @@ footer a:hover{color:var(--text)}
   <div class="blob blob-a" aria-hidden="true"></div>
   <div class="blob blob-b" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <p class="eyebrow">
         <span class="yc-lockup" aria-label="YClients">
           <svg width="17" height="17" viewBox="0 0 30.2268 30.2295" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 9.03079C0 5.87139 4.09993e-06 4.28999 0.615364 3.08456C1.15654 2.02243 2.01973 1.15925 3.08186 0.618067C4.28898 0.00270741 5.86867 0.00270589 9.02808 0.00270589H21.1987C24.3581 0.00270589 25.9395 0.00270741 27.1449 0.618067C28.2071 1.15925 29.0703 2.02243 29.6114 3.08456C30.2268 4.29168 30.2268 5.87139 30.2268 9.03079V21.2014C30.2268 24.3608 30.2268 25.9422 29.6114 27.1477C29.0703 28.2098 28.2071 29.073 27.1449 29.6142C25.9378 30.2295 24.3581 30.2295 21.1987 30.2295H9.02808C5.86867 30.2295 4.28729 30.2295 3.08186 29.6142C2.01973 29.073 1.15654 28.2098 0.615364 27.1477C4.09993e-06 25.9405 0 24.3608 0 21.2014V9.03079Z" fill="#FFCB00"/><path d="M23.1465 7.58245H17.6993C17.2879 7.58245 16.9052 7.78981 16.681 8.13543L9.59845 18.9995C9.33545 19.4024 9.33545 19.9217 9.59676 20.3246L12.2841 24.4736C12.5825 24.9339 13.2552 24.9339 13.5536 24.4736L23.7804 8.75078C24.1074 8.2467 23.7467 7.58245 23.1465 7.58245Z" fill="#262626"/><path d="M10.7162 13.3671L13.766 8.75781C14.0981 8.25541 13.739 7.58441 13.1355 7.58441H7.09484C6.49465 7.58441 6.13386 8.24866 6.46093 8.75275L9.45006 13.362C9.74678 13.8189 10.4144 13.8223 10.7162 13.3671Z" fill="#262626"/></svg>
@@ -364,7 +426,7 @@ footer a:hover{color:var(--text)}
         <span class="yc-tail-m">Только для салонов на YClients</span>
       </p>
       <h1>Автоматизируйте запись и перестаньте терять клиентов</h1>
-      <p class="sub">ИИ-администратор отвечает гостям в WhatsApp, Telegram, MAX и ВК за 10 секунд, уточняет услугу, мастера и время и создаёт запись прямо в ваш журнал YClients. Напоминания снижают неявки.</p>
+      <p class="sub">ИИ-администратор отвечает гостям в WhatsApp, Telegram, MAX, ВК и на Авито за 10 секунд, уточняет услугу, мастера и время и создаёт запись прямо в ваш журнал YClients. Напоминания снижают неявки.</p>
       <div class="btns">
         <a class="btn btn-primary" href="#bot">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z" stroke-linejoin="round"/></svg>
@@ -380,14 +442,53 @@ footer a:hover{color:var(--text)}
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Данные под 152-ФЗ, пароль не храним</span>
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Уже работает в живых салонах</span>
       </div>
-      <ul class="hero-list">
-        <li>Отвечает 24/7, без выходных и обедов</li>
-        <li>4 мессенджера: WhatsApp, Telegram, MAX и ВК — плюс сообщения из групп ВК</li>
-        <li>Запись сразу в ваш журнал YClients</li>
-        <li>Напоминание о визите</li>
-      </ul>
     </div>
 
+    <div class="hero-vis" aria-hidden="true">
+      <div class="hv-ring"></div>
+      <div class="hv-chip c-wa" style="--d:0s"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></div>
+      <div class="hv-chip c-tg" style="--d:.7s"><svg viewBox="0 0 24 24"><path fill="#229ED9" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+      <div class="hv-chip c-max" style="--d:1.3s"><svg viewBox="0 0 24 24"><defs><linearGradient id="mxg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A6BF2"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#mxg2)"/><path fill="#FFFFFF" d="M12 4.9l1.95 5.15L19.1 12l-5.15 1.95L12 19.1l-1.95-5.15L4.9 12l5.15-1.95L12 4.9z"/><path fill="#FFFFFF" opacity=".92" d="M12 8.1l.85 2.2 2.2.85-2.2.85-.85 2.2-.85-2.2-2.2-.85 2.2-.85.85-2.2z"/></svg></div>
+      <div class="hv-chip c-vk" style="--d:1.9s"><svg viewBox="0 0 24 24"><path fill="#0077FF" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg></div>
+      <div class="hv-chip c-av" style="--d:2.5s"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#00AAFF"/><circle cx="8.7" cy="14.9" r="3.6" fill="#FFFFFF"/><circle cx="16.3" cy="8.2" r="2.9" fill="#FFFFFF"/><circle cx="17.5" cy="16.4" r="2.1" fill="#FFFFFF"/><circle cx="9.6" cy="7" r="1.5" fill="#FFFFFF"/></svg></div>
+      <div class="jcard">
+        <div class="jcard-h">
+          <span class="jbot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5" stroke-linecap="round"/><circle cx="12" cy="4" r="1.4"/><path d="M9.4 12.3h.01M14.6 12.3h.01" stroke-linecap="round" stroke-width="2.4"/><path d="M9.5 15.1c1.5 1 3.5 1 5 0" stroke-linecap="round"/></svg></span>
+          <span class="jtitle"><b>ИИ-администратор</b><small><i class="jdot"></i>записывает прямо сейчас</small></span>
+        </div>
+        <div class="jrow" style="--i:0"><span class="jt">10:00</span><span class="js">Стрижка · Мария</span><span class="jok">✓</span></div>
+        <div class="jrow" style="--i:1"><span class="jt">11:30</span><span class="js">Маникюр · Анна</span><span class="jok">✓</span></div>
+        <div class="jrow" style="--i:2"><span class="jt">13:00</span><span class="js">Массаж · Ольга</span><span class="jok">✓</span></div>
+        <div class="jrow" style="--i:3"><span class="jt">14:30</span><span class="js">Окрашивание · Ира</span><span class="jok jok-new">+1</span></div>
+        <div class="jfoot"><span class="jyc"><svg viewBox="0 0 30.2268 30.2295" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 9.03079C0 5.87139 4.09993e-06 4.28999 0.615364 3.08456C1.15654 2.02243 2.01973 1.15925 3.08186 0.618067C4.28898 0.00270741 5.86867 0.00270589 9.02808 0.00270589H21.1987C24.3581 0.00270589 25.9395 0.00270741 27.1449 0.618067C28.2071 1.15925 29.0703 2.02243 29.6114 3.08456C30.2268 4.29168 30.2268 5.87139 30.2268 9.03079V21.2014C30.2268 24.3608 30.2268 25.9422 29.6114 27.1477C29.0703 28.2098 28.2071 29.073 27.1449 29.6142C25.9378 30.2295 24.3581 30.2295 21.1987 30.2295H9.02808C5.86867 30.2295 4.28729 30.2295 3.08186 29.6142C2.01973 29.073 1.15654 28.2098 0.615364 27.1477C4.09993e-06 25.9405 0 24.3608 0 21.2014V9.03079Z" fill="#FFCB00"/><path d="M23.1465 7.58245H17.6993C17.2879 7.58245 16.9052 7.78981 16.681 8.13543L9.59845 18.9995C9.33545 19.4024 9.33545 19.9217 9.59676 20.3246L12.2841 24.4736C12.5825 24.9339 13.2552 24.9339 13.5536 24.4736L23.7804 8.75078C24.1074 8.2467 23.7467 7.58245 23.1465 7.58245Z" fill="#262626"/><path d="M10.7162 13.3671L13.766 8.75781C14.0981 8.25541 13.739 7.58441 13.1355 7.58441H7.09484C6.49465 7.58441 6.13386 8.24866 6.46093 8.75275L9.45006 13.362C9.74678 13.8189 10.4144 13.8223 10.7162 13.3671Z" fill="#262626"/></svg></span>Журнал YClients · <b>+4 записи сегодня</b></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mq" aria-label="Что делает ИИ-администратор">
+    <div class="mq-track">
+      <div class="mq-set" role="list">
+        <span class="mq-item" role="listitem"><svg class="ic-m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>Отвечает 24/7, без выходных и обедов</span>
+        <span class="mq-dot" aria-hidden="true"></span>
+        <span class="mq-item" role="listitem"><span class="mq-icons" aria-label="WhatsApp, Telegram, MAX, ВК и Авито"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><svg viewBox="0 0 24 24"><path fill="#229ED9" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="mxg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A6BF2"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#mxg1)"/><path fill="#FFFFFF" d="M12 4.9l1.95 5.15L19.1 12l-5.15 1.95L12 19.1l-1.95-5.15L4.9 12l5.15-1.95L12 4.9z"/><path fill="#FFFFFF" opacity=".92" d="M12 8.1l.85 2.2 2.2.85-2.2.85-.85 2.2-.85-2.2-2.2-.85 2.2-.85.85-2.2z"/></svg><svg viewBox="0 0 24 24"><path fill="#0077FF" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#00AAFF"/><circle cx="8.7" cy="14.9" r="3.6" fill="#FFFFFF"/><circle cx="16.3" cy="8.2" r="2.9" fill="#FFFFFF"/><circle cx="17.5" cy="16.4" r="2.1" fill="#FFFFFF"/><circle cx="9.6" cy="7" r="1.5" fill="#FFFFFF"/></svg></span>плюс сообщения из групп ВК</span>
+        <span class="mq-dot" aria-hidden="true"></span>
+        <span class="mq-item" role="listitem"><svg viewBox="0 0 30.2268 30.2295" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:19px;height:19px;flex:none"><path d="M0 9.03079C0 5.87139 4.09993e-06 4.28999 0.615364 3.08456C1.15654 2.02243 2.01973 1.15925 3.08186 0.618067C4.28898 0.00270741 5.86867 0.00270589 9.02808 0.00270589H21.1987C24.3581 0.00270589 25.9395 0.00270741 27.1449 0.618067C28.2071 1.15925 29.0703 2.02243 29.6114 3.08456C30.2268 4.29168 30.2268 5.87139 30.2268 9.03079V21.2014C30.2268 24.3608 30.2268 25.9422 29.6114 27.1477C29.0703 28.2098 28.2071 29.073 27.1449 29.6142C25.9378 30.2295 24.3581 30.2295 21.1987 30.2295H9.02808C5.86867 30.2295 4.28729 30.2295 3.08186 29.6142C2.01973 29.073 1.15654 28.2098 0.615364 27.1477C4.09993e-06 25.9405 0 24.3608 0 21.2014V9.03079Z" fill="#FFCB00"/><path d="M23.1465 7.58245H17.6993C17.2879 7.58245 16.9052 7.78981 16.681 8.13543L9.59845 18.9995C9.33545 19.4024 9.33545 19.9217 9.59676 20.3246L12.2841 24.4736C12.5825 24.9339 13.2552 24.9339 13.5536 24.4736L23.7804 8.75078C24.1074 8.2467 23.7467 7.58245 23.1465 7.58245Z" fill="#262626"/><path d="M10.7162 13.3671L13.766 8.75781C14.0981 8.25541 13.739 7.58441 13.1355 7.58441H7.09484C6.49465 7.58441 6.13386 8.24866 6.46093 8.75275L9.45006 13.362C9.74678 13.8189 10.4144 13.8223 10.7162 13.3671Z" fill="#262626"/></svg>Запись сразу в ваш журнал YClients</span>
+        <span class="mq-dot" aria-hidden="true"></span>
+        <span class="mq-item" role="listitem"><svg class="ic-m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 10a6 6 0 1 0-12 0c0 4.4-1.8 5.4-1.8 5.4h15.6S18 14.4 18 10z" stroke-linejoin="round"/><path d="M10.3 19a2 2 0 0 0 3.4 0" stroke-linecap="round"/></svg>Напоминание о визите</span>
+        <span class="mq-dot" aria-hidden="true"></span>
+      </div>
+      <div class="mq-set" aria-hidden="true">
+        <span class="mq-item"><svg class="ic-m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>Отвечает 24/7, без выходных и обедов</span>
+        <span class="mq-dot"></span>
+        <span class="mq-item"><span class="mq-icons"><svg viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><svg viewBox="0 0 24 24"><path fill="#229ED9" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><svg viewBox="0 0 24 24"><defs><linearGradient id="mxg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A6BF2"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#mxg3)"/><path fill="#FFFFFF" d="M12 4.9l1.95 5.15L19.1 12l-5.15 1.95L12 19.1l-1.95-5.15L4.9 12l5.15-1.95L12 4.9z"/><path fill="#FFFFFF" opacity=".92" d="M12 8.1l.85 2.2 2.2.85-2.2.85-.85 2.2-.85-2.2-2.2-.85 2.2-.85.85-2.2z"/></svg><svg viewBox="0 0 24 24"><path fill="#0077FF" d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#00AAFF"/><circle cx="8.7" cy="14.9" r="3.6" fill="#FFFFFF"/><circle cx="16.3" cy="8.2" r="2.9" fill="#FFFFFF"/><circle cx="17.5" cy="16.4" r="2.1" fill="#FFFFFF"/><circle cx="9.6" cy="7" r="1.5" fill="#FFFFFF"/></svg></span>плюс сообщения из групп ВК</span>
+        <span class="mq-dot"></span>
+        <span class="mq-item"><svg viewBox="0 0 30.2268 30.2295" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:19px;height:19px;flex:none"><path d="M0 9.03079C0 5.87139 4.09993e-06 4.28999 0.615364 3.08456C1.15654 2.02243 2.01973 1.15925 3.08186 0.618067C4.28898 0.00270741 5.86867 0.00270589 9.02808 0.00270589H21.1987C24.3581 0.00270589 25.9395 0.00270741 27.1449 0.618067C28.2071 1.15925 29.0703 2.02243 29.6114 3.08456C30.2268 4.29168 30.2268 5.87139 30.2268 9.03079V21.2014C30.2268 24.3608 30.2268 25.9422 29.6114 27.1477C29.0703 28.2098 28.2071 29.073 27.1449 29.6142C25.9378 30.2295 24.3581 30.2295 21.1987 30.2295H9.02808C5.86867 30.2295 4.28729 30.2295 3.08186 29.6142C2.01973 29.073 1.15654 28.2098 0.615364 27.1477C4.09993e-06 25.9405 0 24.3608 0 21.2014V9.03079Z" fill="#FFCB00"/><path d="M23.1465 7.58245H17.6993C17.2879 7.58245 16.9052 7.78981 16.681 8.13543L9.59845 18.9995C9.33545 19.4024 9.33545 19.9217 9.59676 20.3246L12.2841 24.4736C12.5825 24.9339 13.2552 24.9339 13.5536 24.4736L23.7804 8.75078C24.1074 8.2467 23.7467 7.58245 23.1465 7.58245Z" fill="#262626"/><path d="M10.7162 13.3671L13.766 8.75781C14.0981 8.25541 13.739 7.58441 13.1355 7.58441H7.09484C6.49465 7.58441 6.13386 8.24866 6.46093 8.75275L9.45006 13.362C9.74678 13.8189 10.4144 13.8223 10.7162 13.3671Z" fill="#262626"/></svg>Запись сразу в ваш журнал YClients</span>
+        <span class="mq-dot"></span>
+        <span class="mq-item"><svg class="ic-m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 10a6 6 0 1 0-12 0c0 4.4-1.8 5.4-1.8 5.4h15.6S18 14.4 18 10z" stroke-linejoin="round"/><path d="M10.3 19a2 2 0 0 0 3.4 0" stroke-linecap="round"/></svg>Напоминание о визите</span>
+        <span class="mq-dot"></span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -413,7 +514,7 @@ footer a:hover{color:var(--text)}
   <div class="wrap grid">
     <div class="stat"><b>10 сек</b><span>средний ответ клиенту</span></div>
     <div class="stat"><b>24/7/365</b><span>без выходных и обедов</span></div>
-    <div class="stat"><b>4</b><span>мессенджера: WhatsApp, Telegram, MAX, сообщения из групп ВК</span></div>
+    <div class="stat"><b>5</b><span>каналов связи: WhatsApp, Telegram, MAX, ВК и Авито</span></div>
   </div>
 </section>
 
@@ -429,7 +530,7 @@ footer a:hover{color:var(--text)}
         Попробовать бота бесплатно
       </a>
     </div>
-    <p class="note">Демо-режим: номер телефона бот не спрашивает, записей не создаёт. MAX и WhatsApp подключаем вашему салону на тарифе.</p>
+    <p class="note">Демо-режим: номер телефона бот не спрашивает, записей не создаёт. MAX, WhatsApp и Авито подключаем вашему салону на тарифе.</p>
   </div>
 </section>
 
@@ -439,53 +540,95 @@ footer a:hover{color:var(--text)}
     <h2>Подходит для любого бизнеса в сфере услуг</h2>
     <p class="lede">Единственное требование — вы работаете на YClients. Дальше бот подстраивается под ваш зал, услуги и мастеров.</p>
     <div class="biz-grid">
-      <div class="biz-card" data-img="/img/biz/salony.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.3 7.6 20 19M8.3 16.4 20 5"/></svg></span>Салоны красоты</div>
-      <div class="biz-card" data-img="/img/biz/barbershopy.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="8" height="15" rx="4"/><path d="M8 8.5c2.7 1.4 5.3 1.4 8 0M8 12.5c2.7 1.4 5.3 1.4 8 0M12 18v3"/></svg></span>Барбершопы</div>
-      <div class="biz-card" data-img="/img/biz/nogtevye.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6v3H9z"/><path d="M8 9h8l1 9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3l1-9z"/></svg></span>Ногтевые студии</div>
-      <div class="biz-card" data-img="/img/biz/kosmetologiya.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M9 15c1.8 1.4 4.2 1.4 6 0"/></svg></span>Косметология</div>
-      <div class="biz-card" data-img="/img/biz/brovi.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Брови и ресницы</div>
-      <div class="biz-card" data-img="/img/biz/parikmaherskie.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10a5 5 0 0 1 5-5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H8a5 5 0 0 1-5-5z"/><path d="M13 10h2l1.5 8.5a1.8 1.8 0 0 1-1.8 2h-.2M5.5 12.5V21"/></svg></span>Парикмахерские</div>
-      <div class="biz-card" data-img="/img/biz/tatoo.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg></span>Тату и пирсинг</div>
-      <div class="biz-card" data-img="/img/biz/spa.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4c1.8 2.2 1.8 4.8 0 7-1.8-2.2-1.8-4.8 0-7z"/><path d="M5 8c2.8.4 4.8 2 6 5-3 .4-5.2-1.2-6-5z"/><path d="M19 8c-.8 3.8-3 5.4-6 5 1.2-3 3.2-4.6 6-5z"/><path d="M4 16c2.4 2.4 5 3.6 8 3.6s5.6-1.2 8-3.6"/></svg></span>Массаж и SPA</div>
-      <div class="biz-card" data-img="/img/biz/vizazh.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11h6v9H9z"/><path d="M10 11V6l4-2v7"/></svg></span>Визаж и макияж</div>
-      <div class="biz-card" data-img="/img/biz/zagar.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10L5.6 18.4"/></svg></span>Студии загара</div>
-      <div class="biz-card" data-img="/img/biz/epilyaciya.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20C9 15 13 11 20 4"/></svg></span>Эпиляция</div>
-      <div class="biz-card" data-img="/img/biz/seti.jpg"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18"/><path d="M5 21V10h6v11"/><path d="M13 21V4h6v17"/></svg></span>Сети салонов</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.3 7.6 20 19M8.3 16.4 20 5"/></svg></span>Салоны красоты</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="8" height="15" rx="4"/><path d="M8 8.5c2.7 1.4 5.3 1.4 8 0M8 12.5c2.7 1.4 5.3 1.4 8 0M12 18v3"/></svg></span>Барбершопы</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6v3H9z"/><path d="M8 9h8l1 9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3l1-9z"/></svg></span>Ногтевые студии</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M9 15c1.8 1.4 4.2 1.4 6 0"/></svg></span>Косметология</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>Брови и ресницы</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10a5 5 0 0 1 5-5h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H8a5 5 0 0 1-5-5z"/><path d="M13 10h2l1.5 8.5a1.8 1.8 0 0 1-1.8 2h-.2M5.5 12.5V21"/></svg></span>Парикмахерские</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg></span>Тату и пирсинг</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4c1.8 2.2 1.8 4.8 0 7-1.8-2.2-1.8-4.8 0-7z"/><path d="M5 8c2.8.4 4.8 2 6 5-3 .4-5.2-1.2-6-5z"/><path d="M19 8c-.8 3.8-3 5.4-6 5 1.2-3 3.2-4.6 6-5z"/><path d="M4 16c2.4 2.4 5 3.6 8 3.6s5.6-1.2 8-3.6"/></svg></span>Массаж и SPA</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11h6v9H9z"/><path d="M10 11V6l4-2v7"/></svg></span>Визаж и макияж</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10L5.6 18.4"/></svg></span>Студии загара</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16z"/><path d="M4 20C9 15 13 11 20 4"/></svg></span>Эпиляция</div>
+      <div class="biz-card"><span class="biz-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18"/><path d="M5 21V10h6v11"/><path d="M13 21V4h6v17"/></svg></span>Сети салонов</div>
     </div>
     <p class="biz-note">Работаем с салонами любого размера — от мастера-одиночки до сети филиалов.</p>
   </div>
 </section>
 
-<!-- ============ FEATURES ============ -->
-<section>
+<!-- ============ FEATURES: наведите на плитку — раскроется подробнее ============ -->
+<section id="skills">
   <div class="wrap">
     <h2>Что умеет ИИ-администратор</h2>
-    <p class="lede">Автоматизируем только YClients: ваш журнал, мастера и записи остаются на месте.</p>
+    <p class="lede">Автоматизируем только YClients: ваш журнал, мастера и записи остаются на месте. Наведите курсор на плитку — расскажем подробнее.</p>
     <div class="feats">
-      <div class="feat"><b>Запись 24/7</b><p>Из WhatsApp, Telegram, MAX и ВК — когда клиенту удобно.</p></div>
-      <div class="feat"><b>Прямая интеграция с YClients</b><p>Запись сразу в вашем журнале, переносить ничего не надо.</p></div>
-      <div class="feat"><b>Подтверждения и напоминания</b><p>За 24 часа и за 2 часа до визита — неявок меньше.</p></div>
-      <div class="feat"><b>Автозаполнение отмен</b><p>Освободившееся окошко уходит в лист ожидания само.</p></div>
-      <div class="feat"><b>Ответы на отзывы</b><p>ИИ отвечает от имени салона, плохие — в первую очередь.</p></div>
-      <div class="feat"><b>Допродажи</b><p>Подходящие услуги в диалоге и напоминаниях.</p></div>
-      <div class="feat"><b>Отчёт владельцу</b><p>Загрузка мастеров, неявки, повторные визиты — без Excel.</p></div>
-      <div class="feat"><b>Человек на подхвате</b><p>ИИ не понял гостя — диалог сразу передаётся сотруднику салона.</p></div>
-      <div class="feat feat-accent"><b>И другое</b><p>Спросите — скорее всего, умеет. Если нет, добавим в сценарий под ваш салон.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ BENEFITS ============ -->
-<section>
-  <div class="wrap">
-    <h2>Что это даёт салону</h2>
-    <p class="lede">Те же возможности на языке владельца.</p>
-    <div class="bens">
-      <div class="ben"><b>Ни одна заявка не пропадает</b><span>ответ за 10 секунд в любое время суток</span></div>
-      <div class="ben"><b>Меньше пустых стульев</b><span>напоминания плюс автозаполнение отмен</span></div>
-      <div class="ben"><b>Администратор — в зале</b><span>занимается гостями, а не телефоном</span></div>
-      <div class="ben"><b>Цифры салона — без Excel</b><span>владелец видит загрузку и неявки в отчёте</span></div>
-      <div class="ben"><b>Подключение без программиста</b><span>логин и пароль YClients в бота, 5 минут, дальше всё сами</span></div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <b>Запись 24/7</b><p>Из мессенджеров и Авито — когда клиенту удобно.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Гость пишет хоть в три ночи: ИИ уточняет услугу, мастера и время и сам создаёт запись в журнале YClients. Утром администратор видит готовый план дня.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 30.2268 30.2295" fill="none"><path d="M0 9.03079C0 5.87139 4.09993e-06 4.28999 0.615364 3.08456C1.15654 2.02243 2.01973 1.15925 3.08186 0.618067C4.28898 0.00270741 5.86867 0.00270589 9.02808 0.00270589H21.1987C24.3581 0.00270589 25.9395 0.00270741 27.1449 0.618067C28.2071 1.15925 29.0703 2.02243 29.6114 3.08456C30.2268 4.29168 30.2268 5.87139 30.2268 9.03079V21.2014C30.2268 24.3608 30.2268 25.9422 29.6114 27.1477C29.0703 28.2098 28.2071 29.073 27.1449 29.6142C25.9378 30.2295 24.3581 30.2295 21.1987 30.2295H9.02808C5.86867 30.2295 4.28729 30.2295 3.08186 29.6142C2.01973 29.073 1.15654 28.2098 0.615364 27.1477C4.09993e-06 25.9405 0 24.3608 0 21.2014V9.03079Z" fill="#FFCB00"/><path d="M23.1465 7.58245H17.6993C17.2879 7.58245 16.9052 7.78981 16.681 8.13543L9.59845 18.9995C9.33545 19.4024 9.33545 19.9217 9.59676 20.3246L12.2841 24.4736C12.5825 24.9339 13.2552 24.9339 13.5536 24.4736L23.7804 8.75078C24.1074 8.2467 23.7467 7.58245 23.1465 7.58245Z" fill="#262626"/><path d="M10.7162 13.3671L13.766 8.75781C14.0981 8.25541 13.739 7.58441 13.1355 7.58441H7.09484C6.49465 7.58441 6.13386 8.24866 6.46093 8.75275L9.45006 13.362C9.74678 13.8189 10.4144 13.8223 10.7162 13.3671Z" fill="#262626"/></svg></span>
+        <b>Прямая интеграция с YClients</b><p>Запись сразу в вашем журнале, переносить ничего не надо.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Работаем через официальный API YClients: записи, клиенты и статусы живут в вашем журнале. Ничего не переносим, не дублируем и не просим сменить систему записи.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7" stroke-linecap="round"/></svg></span>
+        <b>Генерация окошек</b><p>ИИ сам находит и собирает свободные окошки в расписании.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">ИИ видит пустые промежутки в журнале и сам собирает из них окошки под ходовые услуги — и тут же заполняет их клиентами из листа ожидания. День мастера становится плотным без участия администратора.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10.5 4v9.6a3.2 3.2 0 1 0 3 3.2V8h3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.9 4v4" stroke-linecap="round"/></svg></span>
+        <b>Больной мастер</b><p>Мастер заболел — ИИ сам переносит и спасает день.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Мастер заболел — ИИ сам пишет всем его клиентам за день, предлагает замену у другого мастера или перенос на удобное время и заполняет освободившиеся окошки из листа ожидания. Владельцу остаётся посмотреть итог.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 10a6 6 0 1 0-12 0c0 4.4-1.8 5.4-1.8 5.4h15.6S18 14.4 18 10z" stroke-linejoin="round"/><path d="M10.3 19a2 2 0 0 0 3.4 0" stroke-linecap="round"/></svg></span>
+        <b>Подтверждения и напоминания</b><p>За 24 часа и за 2 часа до визита — неявок меньше.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Бот подтверждает запись за сутки и напоминает за два часа до визита: клиенту — вежливое сообщение, салону — меньше неявок и пустых стульев.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 1 1-2.34-5.66" stroke-linecap="round"/><path d="M20 4v4.5h-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <b>Автозаполнение отмен</b><p>Освободившееся окошко уходит в лист ожидания само.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Клиент отменился — окошко не пропадает: ИИ тут же предлагает его клиентам из листа ожидания и тем, кто записан рядом по времени.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3.7 2.35 4.76 5.25.77-3.8 3.7.9 5.23L12 15.68l-4.7 2.48.9-5.23-3.8-3.7 5.25-.77L12 3.7z" stroke-linejoin="round"/></svg></span>
+        <b>Ответы на отзывы</b><p>ИИ отвечает от имени салона, плохие — в первую очередь.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">ИИ отвечает на отзывы от имени салона: благодарит за пятёрки, а негативные комментирует первым и мягко зовёт гостя вернуться — репутация не повисает.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 5 5 19" stroke-linecap="round"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/></svg></span>
+        <b>Допродажи</b><p>Подходящие услуги в диалоге и напоминаниях.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">В диалоге и напоминаниях ИИ деликатно предлагает смежные услуги: к стрижке — уход, к маникюру — покрытие. Средний чек растёт без навязчивости.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4.5 20.5v-8M10 20.5V8.5M15.5 20.5v-5.5M21 20.5V4.5" stroke-linecap="round"/></svg></span>
+        <b>Отчёт владельцу</b><p>Загрузка мастеров, неявки, повторные визиты — без Excel.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Каждую неделю — записи по каналам, загрузка мастеров, неявки и повторные визиты. Приходит сам, собирать ничего не надо.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.9-3.4 3.6-5.2 7-5.2s6.1 1.8 7 5.2" stroke-linecap="round"/></svg></span>
+        <b>Человек на подхвате</b><p>ИИ не понял гостя — диалог сразу передаётся сотруднику.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">ИИ не понял гостя или вопрос сложный — диалог мгновенно передаётся администратору с полной историей переписки. Клиент не узнает, что его «переключили».</div>
+      </div>
+      <div class="feat feat-accent" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l1.7 4.3 4.3 1.7-4.3 1.7L12 15.5l-1.7-4.3L6 9.5l4.3-1.7L12 3.5z" stroke-linejoin="round"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z" stroke-linejoin="round"/></svg></span>
+        <b>И другое</b><p>Спросите — скорее всего, умеет.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Спросите на демо — скорее всего, уже умеет. Если нет — добавим сценарий под ваш салон: скрипты пишем под каждую задачу.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -534,7 +677,7 @@ footer a:hover{color:var(--text)}
       </div>
       <div class="p-row hot">
         <div class="p-name"><b>Стандарт</b><span class="p-badge">Выбирают чаще всего</span><span class="leader"></span><span class="p-price">30 000 ₽<small>/мес</small></span></div>
-        <p class="p-desc">Все три мессенджера, автозаполнение окошек из листа ожидания, ответы на отзывы, отчёты владельцу.</p>
+        <p class="p-desc">Все мессенджеры и Авито, автозаполнение окошек из листа ожидания, ответы на отзывы, отчёты владельцу.</p>
         <div class="p-act"><button class="btn btn-primary btn-sm" type="button" data-consult data-plan="Стандарт, 30 000 ₽/мес">Подключить: Стандарт</button></div>
       </div>
       <div class="p-row">
@@ -662,19 +805,49 @@ footer a:hover{color:var(--text)}
 
 <footer>
   <div class="wrap">
-    <div>
-      <b>Level UP</b> — автоматизация салонов на YClients<br>
-      Написать: <a href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">Telegram @levelup_mark_bot</a> — ответим в течение минуты<br>
-      Кургаев Михаил Владимирович, самозанятый (НПД)<br>
-      ИНН 165049818647
+    <div class="f-top">
+      <a class="f-mark" href="#top" aria-label="Level UP — наверх">
+        <svg width="38" height="38" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFD500"/><path d="M10 8v13h9v3H7V8z" fill="#1A1430"/><path d="M17 8h8l-8 8V8z" fill="#A78BFA"/></svg>
+        <span>Level<em>UP</em></span>
+      </a>
+      <nav aria-label="Поддержка">
+        <a class="f-pill" href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.2 3.2 11c-.8.3-.8 1.4 0 1.7l4.2 1.5 1.6 5c.2.7 1.1.9 1.6.3l2.4-2.6 4.5 3.3c.6.4 1.4.1 1.6-.6l2.9-13.3c.2-.8-.6-1.5-1.5-1.1Z"/><path d="m7.4 14.2 9.4-6.3-6.4 7.4-.6 4.2"/></svg>
+          @levelup_mark_bot
+        </a>
+      </nav>
     </div>
-    <div style="align-self:flex-end">
-      Обработка данных — через официальный API YClients, 152-ФЗ<br>
-      <a href="/privacy">Политика</a> ·
-      <a href="/terms">Соглашение</a> ·
-      <a href="/consent">Согласие на обработку ПДн</a> ·
-      <a href="/cookies">Cookie</a>
+    <div class="f-cols">
+      <nav aria-label="Продукт"><span class="f-t">Продукт</span>
+        <div class="f-l">
+          <a href="#skills">ИИ-администратор</a>
+          <a href="#skills">Генерация окошек и больной мастер</a>
+          <a href="#bot">Демо-бот живого салона</a>
+          <a href="#start">Тариф «Старт»</a>
+        </div>
+      </nav>
+      <nav aria-label="Компания"><span class="f-t">Компания</span>
+        <div class="f-l">
+          <a href="#price">Тарифы</a>
+          <a href="#case">Кейс салона «Маомао»</a>
+          <a href="#faq">Частые вопросы</a>
+          <a href="/reg">Регистрация</a>
+        </div>
+      </nav>
+      <nav aria-label="Документы"><span class="f-t">Документы</span>
+        <div class="f-l">
+          <a href="/privacy">Политика обработки данных</a>
+          <a href="/terms">Соглашение</a>
+          <a href="/consent">Согласие на обработку ПДн</a>
+          <a href="/cookies">Cookie</a>
+        </div>
+      </nav>
     </div>
+    <div class="f-bot">
+      <span>Level UP © 2026</span>
+      <span>Кургаев Михаил Владимирович · самозанятый (НПД) · ИНН 165049818647</span>
+    </div>
+    <p class="f-note">Обработка данных — через официальный API YClients, 152-ФЗ. Пароль от YClients не хранится.</p>
   </div>
 </footer>
 
@@ -787,29 +960,25 @@ footer a:hover{color:var(--text)}
 @keyframes driftA{from{transform:translate(0,0) scale(1)}to{transform:translate(-44px,38px) scale(1.06)}}
 @keyframes driftB{from{transform:translate(0,0) scale(1)}to{transform:translate(38px,-32px) scale(1.05)}}
 /* каскадный выход hero при загрузке */
-.hero .eyebrow,.hero h1,.hero .sub,.hero .btns,.hero .trust,.hero .hero-list{opacity:0;animation:riseIn .7s cubic-bezier(.19,.74,.22,1) forwards}
+.hero .eyebrow,.hero h1,.hero .sub,.hero .btns,.hero .trust,.hero .hero-vis{opacity:0;animation:riseIn .7s cubic-bezier(.19,.74,.22,1) forwards}
 .hero .eyebrow{animation-delay:.05s}
 .hero h1{animation-delay:.14s}
 .hero .sub{animation-delay:.22s}
 .hero .btns{animation-delay:.3s}
 .hero .trust{animation-delay:.38s}
-.hero .hero-list{animation-delay:.46s}
+.hero .hero-vis{animation-delay:.46s}
 @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 /* плавные появления при скролле */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.19,.74,.22,1)}
 .rv.in{opacity:1;transform:none}
 .rv.done{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,opacity .3s ease}
-/* hover-превью в «Для кого» */
+/* «Для кого»: карточки чуть приподнимаются, иконка загорается */
 .biz-card{transition:opacity .65s ease,transform .65s cubic-bezier(.19,.74,.22,1),border-color .25s ease}
 .biz-card:hover{transform:translateY(-3px)}
-.biz-preview{position:fixed;z-index:70;width:264px;aspect-ratio:4/3;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-52%) scale(.88);transition:opacity .22s ease,transform .22s ease,left .14s ease-out,top .14s ease-out;box-shadow:0 24px 60px rgba(26,20,48,.28);will-change:transform,left,top}
-.biz-preview.on{opacity:1;transform:translate(-50%,-52%) scale(1)}
-.biz-preview img{width:100%;height:100%;object-fit:cover;display:block}
 @media (prefers-reduced-motion:reduce){
   .blob{animation:none}
-  .hero .eyebrow,.hero h1,.hero .sub,.hero .btns,.hero .trust,.hero .hero-list{animation:none;opacity:1}
+  .hero .eyebrow,.hero h1,.hero .sub,.hero .btns,.hero .trust,.hero .hero-vis{animation:none;opacity:1}
   .rv{opacity:1;transform:none;transition:none}
-  .biz-preview{transition:opacity .2s ease}
 }
 </style>
 <script>
@@ -817,7 +986,7 @@ footer a:hover{color:var(--text)}
   var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* 1) появления при скролле: заголовки, карточки, тарифы, шаги, faq */
   if(!rm&&'IntersectionObserver' in window){
-    var sel=['section h2','section .lede','.stat','.v-embed','.v-cta','.feat','.ben','.biz-card','.case','.p-row','.p-addon','.step','.band-in','.faq details'];
+    var sel=['section h2','section .lede','.stat','.v-embed','.v-cta','.feat','.biz-card','.case','.p-row','.p-addon','.step','.band-in','.faq details'];
     var els=[];
     sel.forEach(function(s){els=els.concat(Array.prototype.slice.call(document.querySelectorAll(s)));});
     var counts=new Map();
@@ -848,23 +1017,18 @@ footer a:hover{color:var(--text)}
     },{threshold:.3});
     vio.observe(vf.closest('.v-embed'));
   }
-  /* 3) hover-превью направлений (только десктоп с мышью) */
-  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    var pv=document.createElement('div');pv.className='biz-preview';pv.setAttribute('aria-hidden','true');
-    var im=document.createElement('img');im.alt='';im.decoding='async';pv.appendChild(im);document.body.appendChild(pv);
-    var move=function(e){
-      var x=e.clientX+150,y=e.clientY-20;
-      if(x>window.innerWidth-150)x=e.clientX-150;
-      if(y<150)y=150;if(y>window.innerHeight-110)y=window.innerHeight-110;
-      pv.style.left=x+'px';pv.style.top=y+'px';
-    };
-    document.querySelectorAll('.biz-card').forEach(function(c){
-      c.addEventListener('mouseenter',function(e){im.src=c.getAttribute('data-img');pv.classList.add('on');move(e);});
-      c.addEventListener('mousemove',move);
-      c.addEventListener('mouseleave',function(){pv.classList.remove('on');});
+  /* 3) тултипы «Что умеет» на тач-устройствах: тап открывает, повторный — закрывает */
+  if(window.matchMedia('(hover:none)').matches){
+    var fs=document.querySelectorAll('.feat');
+    fs.forEach(function(f){
+      f.addEventListener('click',function(){
+        var was=f.classList.contains('open');
+        document.querySelectorAll('.feat.open').forEach(function(o){o.classList.remove('open');});
+        if(!was)f.classList.add('open');
+      });
     });
-    window.addEventListener('load',function(){
-      document.querySelectorAll('.biz-card[data-img]').forEach(function(c){var i=new Image();i.src=c.getAttribute('data-img');});
+    document.addEventListener('click',function(e){
+      if(!e.target.closest('.feat'))document.querySelectorAll('.feat.open').forEach(function(o){o.classList.remove('open');});
     });
   }
 })();
