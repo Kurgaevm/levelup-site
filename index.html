@@ -208,12 +208,18 @@ h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw
 .trust svg{color:var(--iris);flex:none}
 @media(max-width:760px){.stats .grid{grid-template-columns:1fr 1fr;gap:20px 16px}.stats .grid .stat:last-child{grid-column:1/-1}}
 
-/* ---------- видео тарифа «Старт» ---------- */
+/* ---------- видео платформы (второй блок) ---------- */
 .v-sec{padding-top:32px}
 .v-sec .wrap{max-width:1240px}
 .v-sec .v-badge{margin-bottom:18px}
 .v-embed{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r-big);overflow:hidden;background:#1A1430;margin:34px 0 30px;box-shadow:0 18px 48px rgba(26,20,48,.14)}
 .v-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.v-embed video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.v-play{position:absolute;inset:0;width:100%;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;z-index:2;padding:0}
+.v-play span{width:92px;height:92px;border-radius:50%;background:rgba(20,14,44,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.v-play span::after{content:'';display:block;margin-left:6px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #FFFFFF}
+.v-play:hover span{transform:scale(1.06);background:rgba(107,63,228,.6)}
+.v-play b{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-weight:500;font-size:.9rem;color:#FFFFFF;background:rgba(20,14,44,.55);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 16px;backdrop-filter:blur(6px)}
 .v-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .v-cta .note{font-size:.85rem;color:var(--muted)}
 
@@ -497,14 +503,18 @@ footer a:hover{color:#FFFFFF}
   </div>
 </section>
 
-<!-- ============ ВИДЕО: ТАРИФ «СТАРТ» (второй блок) ============ -->
-<section class="v-sec" id="start" aria-label="Тариф Старт — видео">
+<!-- ============ ВИДЕО: ПЛАТФОРМА (второй блок) ============ -->
+<section class="v-sec" id="start" aria-label="Платформа — видео">
   <div class="wrap">
-    <p class="v-badge"><span class="p-badge">Тариф «Старт» · 15 000 ₽/мес</span></p>
-    <h2>Посмотрите, как работает тариф «Старт»</h2>
-    <p class="lede">Два минуты видео — и видно, что входит в «Старт»: подключение ИИ-администратора, запись клиентов из мессенджера и напоминания о визите.</p>
+    <p class="v-badge"><span class="p-badge">Платформа целиком · 1:43</span></p>
+    <h2>Не просто бот — технология будущего для вашего салона</h2>
+    <p class="lede">Полторы минуты о всей платформе: круглосуточные ответы клиентам и запись в YClients, автозаполнение отменившихся окон карточками и постами в соцсети, сценарий «заболел мастер», Авито как канал записи и сбор отзывов на 2ГИС и Авито.</p>
     <div class="v-embed">
-      <iframe src="https://rutube.ru/play/embed/006e4db508e5289ad501da413256ddf4" title="Тариф «Старт» — Level UP" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      <video controls preload="metadata" poster="img/usp-poster.jpg" playsinline aria-label="ИИ-администратор — технология будущего для салонов красоты">
+        <source src="video/usp-promo.mp4" type="video/mp4">
+        Ваш браузер не поддерживает встроенное видео. <a href="video/usp-promo.mp4">Смотреть по ссылке</a>.
+      </video>
+      <button class="v-play" type="button" aria-label="Смотреть видео со звуком"><span></span><b>Смотреть со звуком · 1:43</b></button>
     </div>
     <div class="v-cta">
       <button class="btn btn-primary" type="button" data-consult data-plan="Старт, 15 000 ₽/мес">Подключить тариф «Старт»</button>
@@ -1018,17 +1028,15 @@ footer a:hover{color:#FFFFFF}
     },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     els.forEach(function(el){io.observe(el);});
   }
-  /* 2) видео «Старт»: автозапуск при заходе в экран */
-  var vf=document.querySelector('.v-embed iframe');
-  if(vf&&'IntersectionObserver' in window){
-    var base=vf.getAttribute('data-src')||vf.src;vf.setAttribute('data-src',base);
-    var vio=new IntersectionObserver(function(es){
-      es.forEach(function(en){
-        if(!en.isIntersecting)return;vio.disconnect();
-        if(!vf.dataset.started){vf.dataset.started='1';vf.src=base+(base.indexOf('?')>-1?'&':'?')+'autoplay=1';}
-      });
-    },{threshold:.3});
-    vio.observe(vf.closest('.v-embed'));
+  /* 2) видео платформы: оверлей запускает воспроизведение со звуком */
+  var vp=document.querySelector('.v-embed .v-play');
+  if(vp){
+    var vd=vp.closest('.v-embed').querySelector('video');
+    vp.addEventListener('click',function(){
+      if(!vd)return;
+      vp.remove();
+      var p=vd.play();if(p&&p.catch)p.catch(function(){});
+    });
   }
   /* 3) тултипы «Что умеет» на тач-устройствах: тап открывает, повторный — закрывает */
   if(window.matchMedia('(hover:none)').matches){
