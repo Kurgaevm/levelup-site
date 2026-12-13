@@ -260,6 +260,10 @@ footer b{color:var(--text);font-weight:600}
 .reg-field{margin-bottom:16px}
 .reg-field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
 .reg-field input,.reg-field textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:12px 14px}
+.pw{position:relative}
+.pw input{padding-right:100px}
+.pw-t{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-family:var(--font-body);font-size:.8rem;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:8px}
+.pw-t:hover{color:var(--iris)}
 .reg-field input:focus,.reg-field textarea:focus{outline:2px solid var(--iris);outline-offset:1px;border-color:transparent}
 .reg-field textarea{resize:vertical;min-height:84px}
 .reg-field .hp{position:absolute;left:-5000px;opacity:0}
@@ -324,7 +328,17 @@ footer b{color:var(--text);font-weight:600}
         </div>
         <div class="reg-field">
           <label for="f-pass">Пароль (от 8 символов) *</label>
-          <input id="f-pass" name="password" type="password" required minlength="8" maxlength="100" autocomplete="new-password" placeholder="••••••••">
+          <div class="pw">
+            <input id="f-pass" name="password" type="password" required minlength="8" maxlength="100" autocomplete="new-password" placeholder="••••••••">
+            <button type="button" class="pw-t" data-toggle="f-pass">Показать</button>
+          </div>
+        </div>
+        <div class="reg-field">
+          <label for="f-pass2">Повторите пароль *</label>
+          <div class="pw">
+            <input id="f-pass2" type="password" required minlength="8" maxlength="100" autocomplete="new-password" placeholder="••••••••">
+            <button type="button" class="pw-t" data-toggle="f-pass2">Показать</button>
+          </div>
         </div>
         <div class="reg-field hp">
           <label for="f-company">Компания</label>
@@ -356,6 +370,19 @@ footer b{color:var(--text);font-weight:600}
 <script>
 (function(){
   var f=document.getElementById("regForm");
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".pw-t[data-toggle]"):null;
+    if(!b)return;
+    var i=document.getElementById(b.getAttribute("data-toggle"));
+    var show=i.type==="password";
+    i.type=show?"text":"password";
+    b.textContent=show?"Скрыть":"Показать";
+  });
+  var pass2=document.getElementById("f-pass2");
+  pass2.addEventListener("input",function(){
+    var err=document.getElementById("regErr");
+    if(err.textContent.indexOf("совпадают")>=0){err.style.display="none"}
+  });
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var err=document.getElementById("regErr");
@@ -370,6 +397,7 @@ footer b{color:var(--text);font-weight:600}
       company:document.getElementById("f-company").value
     };
     if(!payload.name.trim()||!payload.salon.trim()||!payload.phone.trim()||payload.email.indexOf("@")<0||payload.password.length<8){err.textContent="Проверьте поля: имя, салон, телефон, email и пароль от 8 символов обязательны.";err.style.display="block";return}
+    if(pass2.value!==payload.password){err.textContent="Пароли не совпадают — проверьте оба поля.";err.style.display="block";pass2.focus();return}
     if(!payload.agree){err.textContent="Отметьте согласие на обработку персональных данных.";err.style.display="block";return}
     err.style.display="none";
     btn.disabled=true;btn.style.opacity=.6;
