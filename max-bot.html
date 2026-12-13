@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бот в MAX для салона красоты — запись клиентов в мессенджере MAX | Level UP</title>
+<meta name="description" content="MAX — мессенджер, куда переходят клиенты салонов. Бот в MAX записывает в YClients 24/7, подтверждает визиты и напоминает о них. Подключение за 5 минут, 10 дней бесплатно.">
+<meta property="og:title" content="Бот в MAX для салона красоты — запись клиентов 24/7">
+<meta property="og:description" content="ИИ-бот отвечает в MAX, записывает в YClients и напоминает о визитах. 10 дней бесплатно.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leveln8n.ru/max-bot">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://leveln8n.ru/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://leveln8n.ru/max-bot">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD500'/%3E%3Cpath d='M9 7v14h10v4H5V7z' fill='%231A1430'/%3E%3Cpath d='M17 7h10l-10 10V7z' fill='%236B3FE4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --surface:#F7F5FC;
+  --surface-2:#EFEBF9;
+  --line:#E3DEF0;
+  --line-soft:#ECE8F6;
+  --text:#1A1430;
+  --muted:#544D6E;
+  --iris:#6B3FE4;
+  --iris-deep:#4A3B8F;
+  --sun:#FFD500;
+  --sun-deep:#F0C000;
+  --rose:#E23D5B;
+  --ok:#178A50;
+  --ok-ink:#0E6B3D;
+  --btn-bg:#FFD500;
+  --btn-text:#1A1430;
+  --r-in:12px;
+  --r-card:16px;
+  --r-big:20px;
+  --r-pill:999px;
+  --font-display:'Unbounded',sans-serif;
+  --font-body:'Golos Text',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:1.0625rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+body.no-scroll{overflow:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--iris)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--iris);outline-offset:3px;border-radius:4px}
+
+/* ---------- nav ---------- */
+body>nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+body>nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+footer nav{position:static;background:transparent;border-bottom:none;backdrop-filter:none}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.02em;color:var(--text);text-decoration:none;white-space:nowrap}
+.logo em{font-style:normal;color:var(--iris)}
+.logo svg{flex:none}
+body>nav .links{display:flex;gap:28px;align-items:center}
+body>nav .links a{color:var(--muted);text-decoration:none;font-size:.925rem}
+body>nav .links a:hover{color:var(--text)}
+body>nav .links a.btn-primary,.mmenu a.btn-primary{color:var(--btn-text)}
+body>nav .links a.btn:hover,.mmenu a.btn:hover{color:var(--btn-text)}
+/* burger (мобильное меню) */
+.burger{display:none;background:none;border:0;cursor:pointer;padding:13px;margin:-13px;flex:none}
+.burger span{display:block;width:22px;height:2px;border-radius:2px;background:var(--text);margin:5px 0;transition:transform .25s ease,opacity .25s ease}
+.burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0}
+.burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{display:none;position:fixed;inset:0;top:0;z-index:49;background:#FFFFFF;flex-direction:column;padding:92px 24px 28px;overflow:auto}
+.mmenu.open{display:flex}
+.mmenu a{color:var(--text);text-decoration:none;font-size:1.1rem;padding:16px 4px;border-bottom:1px solid var(--line-soft)}
+.mmenu a.btn{border-bottom:none;margin:14px 0 2px;justify-content:center;color:var(--btn-text)}
+.mmenu .btn{width:100%;justify-content:center}
+.mmenu button.btn{border-bottom:none;margin:2px 0 4px;color:var(--text)}
+@media(max-width:760px){
+  body>nav .links a:not(.nav-cta){display:none}
+  body>nav .links .ghost-cta{display:none}
+  .burger{display:block}
+}
+
+/* ---------- модалка «Консультация» ---------- */
+.cmodal{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:20px}
+.cmodal[hidden]{display:none}
+.cmodal-bg{position:absolute;inset:0;background:rgba(26,20,48,.45);backdrop-filter:blur(6px)}
+.cmodal-card{position:relative;z-index:1;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-big);padding:26px 24px 22px;max-width:400px;width:100%;box-shadow:0 24px 64px rgba(26,20,48,.22);max-height:calc(100vh - 40px);overflow:auto}
+.cmodal-card h3{font-family:var(--font-display);font-size:1.15rem;margin-bottom:6px}
+.cmodal-sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.cmodal-bots{display:flex;flex-direction:column;gap:10px}
+.cmodal-bots .btn{justify-content:center}
+.cmodal-div{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.78rem;margin:16px 0;text-transform:uppercase;letter-spacing:.06em}
+.cmodal-div:before,.cmodal-div:after{content:'';flex:1;height:1px;background:var(--line)}
+.cmodal-callhead{font-family:var(--font-display);font-weight:600;font-size:.95rem;margin-bottom:6px}
+.cmodal-callnote{font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.cmodal-form{display:flex;flex-direction:column;gap:10px}
+.cmodal-form input{font-family:var(--font-body);font-size:.95rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:var(--r-in);padding:12px 14px;width:100%}
+.cmodal-form input::placeholder{color:var(--muted)}
+.cmodal-form input:focus{outline:2px solid var(--iris);outline-offset:0;border-color:transparent}
+.cmodal-form input.hp{position:absolute;left:-4000px;opacity:0;height:0;width:0}
+.cmodal-form .btn{justify-content:center}
+.cmodal-note{font-size:.75rem;color:var(--muted);text-align:center;margin:0}
+.cmodal-note a{color:var(--iris)}
+.cmodal-ok{display:flex;gap:10px;align-items:flex-start;background:rgba(23,138,80,.07);border:1px solid rgba(23,138,80,.3);color:var(--ok-ink);border-radius:var(--r-in);padding:12px 14px;font-size:.9rem;line-height:1.5}
+.cmodal-err{color:var(--rose);font-size:.8rem;text-align:center}
+.cmodal-x{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--muted);font-size:1.05rem;cursor:pointer;padding:6px 10px;border-radius:8px;line-height:1}
+.cmodal-x:hover{color:var(--text);background:var(--surface)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-body);font-weight:600;font-size:1rem;
+  padding:15px 28px;border-radius:var(--r-pill);text-decoration:none;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap;
+}
+.btn-primary{background:var(--btn-bg);color:var(--btn-text)}
+.btn-primary:hover{background:var(--sun-deep)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--iris)}
+.btn .ic{width:19px;height:19px;flex:none}
+
+/* ---------- sections ---------- */
+section{padding:104px 0}
+h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.3;margin-bottom:18px;letter-spacing:.005em}
+.lede{color:var(--muted);max-width:640px;margin-bottom:48px}
+@media(max-width:600px){section{padding:72px 0}}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 104px}
+.hero .wrap{max-width:1104px;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.hero-copy{min-width:0}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr;gap:44px}}
+.hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.05rem,4.4vw,3.35rem);line-height:1.2;letter-spacing:.005em;margin-bottom:22px;text-wrap:balance}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-display);font-weight:500;font-size:.78rem;letter-spacing:.03em;
+  color:var(--iris);border:1px solid rgba(107,63,228,.35);background:rgba(107,63,228,.06);
+  border-radius:var(--r-pill);padding:8px 16px;margin-bottom:26px;
+}
+.eyebrow .yc-lockup{display:inline-flex;align-items:center;gap:8px;flex:none}
+.eyebrow .yc-lockup svg{display:block}
+.eyebrow .yc-sep{width:1px;height:14px;background:rgba(107,63,228,.3);flex:none}
+.eyebrow .yc-tail-m{display:none}
+.hero .sub{color:var(--muted);font-size:1.1rem;max-width:34em;margin-bottom:36px}
+.hero .btns{display:flex;flex-wrap:wrap;gap:14px}
+.hero .trust{padding:30px 0 0}
+
+/* ---------- бегущая строка под hero ---------- */
+.mq{overflow:hidden;margin-top:52px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mqRun 40s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-set{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap}
+.mq-item{display:inline-flex;align-items:center;gap:11px;font-size:.92rem;color:var(--muted)}
+.mq-icons{display:inline-flex;align-items:center;gap:8px}
+.mq-icons svg{width:20px;height:20px;flex:none;display:block}
+.mq-item .ic-m{width:19px;height:19px;flex:none;color:var(--iris)}
+.mq-dot{width:5px;height:5px;border-radius:50%;background:var(--iris);opacity:.4;flex:none}
+@keyframes mqRun{to{transform:translateX(-50%)}}
+
+/* ---------- живая визуализация справа в hero ---------- */
+.hero-vis{position:relative;display:flex;justify-content:center;align-items:center;min-height:430px}
+.hv-ring{position:absolute;width:86%;aspect-ratio:1;border:1.5px dashed rgba(107,63,228,.3);border-radius:50%;animation:hvSpin 46s linear infinite}
+.hv-ring::after{content:'';position:absolute;inset:15%;border:1.5px dashed rgba(255,213,0,.55);border-radius:50%;animation:hvSpin 64s linear infinite reverse}
+@keyframes hvSpin{to{transform:rotate(360deg)}}
+.hv-chip{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:#FFFFFF;border:1px solid var(--line);border-radius:50%;box-shadow:0 12px 30px rgba(26,20,48,.15);animation:hvBob 5.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.hv-chip svg{width:23px;height:23px;display:block}
+@keyframes hvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.c-wa{top:1%;left:5%}
+.c-tg{top:5%;right:2%}
+.c-max{bottom:9%;right:-1%}
+.c-vk{bottom:-2%;left:23%}
+.c-av{top:44%;left:-3%}
+.jcard{position:relative;z-index:2;width:min(340px,88%);background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r-big);box-shadow:0 34px 80px rgba(26,20,48,.18);padding:18px 18px 14px;animation:hvFloat 7s ease-in-out infinite}
+@keyframes hvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.jcard-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.jbot{width:38px;height:38px;border-radius:12px;background:var(--iris);color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none}
+.jbot svg{width:20px;height:20px;display:block}
+.jtitle{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.jtitle b{font-size:.9rem}
+.jtitle small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.74rem}
+.jdot{width:7px;height:7px;border-radius:50%;background:#1FA35C;animation:pulse 1.6s ease-in-out infinite;flex:none}
+.jrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line-soft);font-size:.85rem;opacity:0;animation:jrIn 9.5s infinite;animation-delay:calc(.5s + var(--i)*.85s)}
+.jrow:last-of-type{border-bottom:none}
+.jt{font-family:var(--font-display);font-size:.72rem;color:var(--muted);width:46px;flex:none}
+.js{flex:1;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jok{width:20px;height:20px;border-radius:50%;background:rgba(23,138,80,.12);color:var(--ok-ink);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex:none}
+.jok-new{background:var(--sun);color:#1A1430}
+@keyframes jrIn{0%{opacity:0;transform:translateX(16px)}7%,80%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
+.jfoot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:.78rem;color:var(--muted)}
+.jfoot b{color:var(--text)}
+.jyc svg{width:16px;height:16px;display:block}
+@media(max-width:980px){.hero-vis{min-height:0;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){.hv-ring,.hv-chip,.jcard,.jrow{animation:none}.jrow{opacity:1}}
+
+/* ---------- полоса цифр под hero ---------- */
+.stats{padding:0}
+.stats .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:58px;padding-bottom:58px}
+.stat b{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.12;margin-bottom:6px}
+.stat span{color:var(--muted);font-size:.9rem}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;padding-bottom:58px;font-size:.85rem;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{color:var(--iris);flex:none}
+@media(max-width:760px){.stats .grid{grid-template-columns:1fr 1fr;gap:20px 16px}.stats .grid .stat:last-child{grid-column:1/-1}}
+
+/* ---------- видео платформы (второй блок) ---------- */
+.v-sec{padding-top:32px}
+.v-sec .wrap{max-width:1240px}
+.v-sec .v-badge{margin-bottom:18px}
+.v-embed{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--r-big);overflow:hidden;background:#1A1430;margin:34px 0 30px;box-shadow:0 18px 48px rgba(26,20,48,.14)}
+.v-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.v-embed video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+.v-play{position:absolute;inset:0;width:100%;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;z-index:2;padding:0}
+.v-play span{width:92px;height:92px;border-radius:50%;background:rgba(20,14,44,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.v-play span::after{content:'';display:block;margin-left:6px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #FFFFFF}
+.v-play:hover span{transform:scale(1.06);background:rgba(107,63,228,.6)}
+.v-play b{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);font-weight:500;font-size:.9rem;color:#FFFFFF;background:rgba(20,14,44,.55);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 16px;backdrop-filter:blur(6px);white-space:nowrap}
+@media(max-width:760px){.v-play b{font-size:.8rem;bottom:52px;padding:7px 13px}}
+.v-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.v-cta .note{font-size:.85rem;color:var(--muted)}
+
+/* ---------- для кого: сетка направлений как у YClients ---------- */
+.biz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.biz-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px 12px 20px;display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;font-weight:600;font-size:.92rem;color:var(--text)}
+.biz-card:hover{border-color:var(--iris)}
+.biz-ic{width:48px;height:48px;border-radius:14px;background:#FFFFFF;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--iris);flex:none}
+.biz-note{margin-top:26px;color:var(--muted);font-size:.95rem;text-align:center}
+.biz-ic{transition:background .25s ease,border-color .25s ease,color .25s ease}
+.biz-card:hover .biz-ic{background:var(--iris);border-color:var(--iris);color:#FFFFFF}
+@media(max-width:880px){.biz-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.biz-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- CTA-полоса после выгод ---------- */
+.band{padding:0}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:28px;background:rgba(107,63,228,.05);border:1px solid rgba(107,63,228,.3);border-radius:var(--r-big);padding:36px 40px}
+.band-in h2{margin-bottom:6px;font-size:clamp(1.2rem,2.4vw,1.6rem)}
+.band-in p{color:var(--muted);max-width:34em}
+.band-in .btn{flex:none}
+@media(max-width:760px){.band-in{flex-direction:column;align-items:flex-start;padding:28px 24px}}
+@media(max-width:880px){
+  .hero{padding:64px 0 72px}
+}
+@media(max-width:600px){
+  .eyebrow{font-size:.75rem;padding:7px 12px;gap:7px}
+  .eyebrow .yc-word{display:none}
+  .eyebrow .yc-sep{display:none}
+  .eyebrow .yc-tail{display:none}
+  .eyebrow .yc-tail-m{display:inline}
+}
+
+/* ---------- live bot (светлая секция) ---------- */
+.live{
+  padding:136px 0;
+  background:#F4F2F9;color:#1A1430;
+}
+.live .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
+.live .eyebrow-l{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-display);font-weight:500;font-size:.78rem;letter-spacing:.03em;
+  color:#1A1430;border:1px solid rgba(26,20,48,.22);background:rgba(26,20,48,.05);
+  border-radius:var(--r-pill);padding:8px 18px;margin-bottom:26px;
+}
+.live .dot{width:8px;height:8px;border-radius:50%;background:#1FA35C;flex:none;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.live h2{font-size:clamp(1.5rem,3vw,2.2rem);max-width:24ch;margin:0 auto 18px}
+.live .lede{color:#5F5878;margin:0 auto 40px;max-width:46ch}
+.live .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.live .note{font-size:.85rem;color:#5F5878}
+@media(max-width:600px){.live{padding:88px 0}}
+
+/* ---------- features: плитки с тултипами «наведи — узнаешь больше» ---------- */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 20px;transition:transform .25s ease,border-color .25s ease;outline:none}
+.feat:hover,.feat:focus-visible{transform:translateY(-3px);border-color:var(--iris)}
+.feat-ic{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:#FFFFFF;border:1px solid var(--line);color:var(--iris);margin-bottom:14px;flex:none;transition:background .25s ease,border-color .25s ease,color .25s ease}
+.feat-ic svg{width:21px;height:21px;display:block}
+.feat:hover .feat-ic,.feat:focus-visible .feat-ic,.feat.open .feat-ic{background:var(--iris);border-color:var(--iris);color:#FFFFFF}
+.feat b{font-weight:600;font-size:1.02rem;display:block;margin-bottom:5px}
+.feat p{color:var(--muted);font-size:.95rem}
+.feat-q{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:.75rem;font-weight:600;display:flex;align-items:center;justify-content:center;transition:all .22s ease;pointer-events:none}
+.feat:hover .feat-q,.feat:focus-visible .feat-q,.feat.open .feat-q{background:var(--sun);border-color:var(--sun);color:#1A1430;transform:rotate(10deg) scale(1.08)}
+.feat-tip{position:absolute;left:10px;right:10px;bottom:calc(100% + 13px);z-index:30;background:#17112B;color:#F2EFFA;border-radius:13px;padding:13px 15px;font-size:.85rem;line-height:1.55;text-align:left;box-shadow:0 22px 55px rgba(26,20,48,.38);opacity:0;transform:translateY(8px) scale(.97);transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+.feat-tip::after{content:'';position:absolute;left:28px;bottom:-5px;width:11px;height:11px;background:#17112B;transform:rotate(45deg)}
+.feat:hover .feat-tip,.feat:focus-visible .feat-tip,.feat.open .feat-tip{opacity:1;transform:none}
+.feat-accent{background:rgba(107,63,228,.06);border-color:rgba(107,63,228,.35)}
+.feat-accent b{color:var(--iris)}
+@media(max-width:880px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feats{grid-template-columns:1fr}}
+
+/* ---------- case ---------- */
+.case{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-big);
+  padding:44px 48px;max-width:760px;
+}
+.case-tag{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin-bottom:4px}
+.case small{color:var(--muted);font-size:.85rem;display:block;margin-bottom:22px}
+.case ul{list-style:none}
+.case li{padding:11px 0 11px 26px;border-bottom:1px solid var(--line-soft);position:relative;color:var(--muted);font-size:.975rem}
+.case li:last-child{border-bottom:none}
+.case li::before{content:'';position:absolute;left:2px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--iris)}
+.case .honest{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+@media(max-width:600px){.case{padding:30px 24px}}
+
+/* ---------- pricing: салонный прайс-борд ---------- */
+.price{max-width:760px;border-top:1px solid var(--line)}
+.p-row{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px 40px;align-items:baseline}
+.p-row.hot{background:var(--surface);border:1px solid rgba(107,63,228,.35);border-radius:var(--r-card);padding:26px;margin:12px -26px}
+.p-badge{font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.02em;color:#1A1430;background:var(--sun);border-radius:var(--r-pill);padding:4px 11px;white-space:nowrap}
+.p-name{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.p-name b{font-family:var(--font-display);font-weight:600;font-size:1.2rem}
+.p-name .leader{flex:1;min-width:40px;border-bottom:1px dotted var(--line);transform:translateY(-5px)}
+.p-price{font-family:var(--font-display);font-weight:600;font-size:1.3rem;color:var(--text);white-space:nowrap}
+.p-price small{font-size:.75rem;font-weight:500;color:var(--muted);margin-left:2px}
+.p-desc{grid-column:1/-1;color:var(--muted);font-size:.95rem;max-width:38em}
+.p-desc em{font-style:normal;color:var(--text)}
+.p-addon{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;align-items:baseline}
+.p-addon span{color:var(--muted);font-size:.95rem}
+.p-addon b{font-weight:600;color:var(--text);white-space:nowrap}
+.price-cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.price-cta .note{font-size:.85rem;color:var(--muted)}
+.p-trial{grid-column:1/-1;margin-top:12px;font-size:.95rem;font-weight:600;color:var(--iris-deep)}
+.trial-banner{margin:30px auto 0;max-width:760px;text-align:center;padding:18px 30px;border-radius:var(--r-big);background:var(--surface-2);border:1.5px solid var(--iris);font-family:var(--font-display);font-weight:600;font-size:1.25rem;line-height:1.35;color:var(--iris-deep)}
+.p-act{grid-column:1/-1;margin-top:16px}
+.btn-sm{padding:11px 22px;font-size:.9rem;border-radius:var(--r-pill)}
+@media(max-width:600px){.p-row.hot{margin:12px -12px;padding:22px 16px}}
+
+/* ---------- connect ---------- */
+.steps{counter-reset:st;max-width:720px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line-soft)}
+.step::before{
+  counter-increment:st;content:counter(st,decimal-leading-zero);
+  font-family:var(--font-display);font-weight:500;font-size:.85rem;color:var(--iris);
+  border:1px solid var(--line);border-radius:10px;height:44px;width:44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.step b{font-weight:600;font-size:1.05rem;display:block;margin-bottom:3px}
+.step p{color:var(--muted);font-size:.975rem}
+
+/* ---------- faq ---------- */
+.faq{max-width:720px}
+details{border-bottom:1px solid var(--line-soft)}
+summary{
+  cursor:pointer;list-style:none;padding:22px 0;
+  font-weight:600;font-size:1.02rem;display:flex;justify-content:space-between;gap:20px;align-items:baseline;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:var(--font-display);color:var(--iris);font-weight:500;flex:none;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:.975rem;padding:0 0 24px;max-width:38em}
+
+/* ---------- final cta (тёмный блок) ---------- */
+.final{background:#1A1430;color:#F2EFFA}
+.final .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
+.final h2{color:#FFFFFF;max-width:16em;font-size:clamp(1.85rem,4vw,2.8rem);line-height:1.26;text-wrap:balance}
+.final .lede{color:rgba(242,239,250,.75);margin-bottom:36px}
+.final .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.final .btn-ghost{color:#F2EFFA;border-color:rgba(242,239,250,.4)}
+.final .btn-ghost:hover{border-color:#F2EFFA}
+.final .btn-ghost .ic{color:#F2EFFA}
+.f-contacts{display:flex;justify-content:center;align-items:center;gap:14px 28px;flex-wrap:wrap;margin-top:30px}
+.fc{display:inline-flex;align-items:center;gap:9px;color:#F2EFFA;text-decoration:none;font-size:1rem;font-weight:500;transition:color .2s ease}
+.fc:hover{color:#FFD500}
+.fc svg{width:19px;height:19px;flex:none}
+
+/* ---------- footer (тёмный, по образцу aipiebeauty) ---------- */
+footer{background:#110C22;color:#F2EFFA;padding:58px 0 30px}
+footer a{color:rgba(242,239,250,.62);text-decoration:none;transition:color .2s ease}
+footer a:hover{color:#FFFFFF}
+.f-top{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap}
+.f-top>nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){.f-top{justify-content:center}.f-top>nav{justify-content:center}}
+.f-mark{display:inline-flex;align-items:center;gap:13px;color:#F2EFFA}
+.f-mark span{font-family:var(--font-display);font-weight:700;font-size:1.65rem;letter-spacing:.02em}
+.f-mark em{font-style:normal;color:#A78BFA}
+.f-pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:var(--r-pill);color:#F2EFFA!important;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:.9rem;transition:background .2s ease,box-shadow .2s ease}
+.f-pill:hover{background:rgba(255,255,255,.11);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+.f-pill svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.f-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:42px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1);font-size:.9rem;text-align:left}
+.f-t{display:block;margin-bottom:10px;font-weight:600;font-size:.85rem;color:#F2EFFA}
+.f-l{display:flex;flex-direction:column;gap:2px}
+.f-l a{padding:5px 0}
+.f-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 28px;margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem;color:#8F86AD}
+.f-note{margin:12px 0 0;font-size:.78rem;color:#8F86AD}
+@media(max-width:760px){.f-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.f-cols{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .live .dot{animation:none}
+  *{transition:none!important}
+}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114893355', 'ym');
+
+    ym(114893355, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114893355" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://leveln8n.ru/#org",
+      "name": "Level UP",
+      "url": "https://leveln8n.ru/",
+      "logo": "https://leveln8n.ru/og.png",
+      "description": "ИИ-администратор для салонов на YClients: запись из мессенджеров 24/7, напоминания, снижение неявок."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://leveln8n.ru/#site",
+      "url": "https://leveln8n.ru/",
+      "name": "Level UP — ИИ-администратор салона на YClients",
+      "inLanguage": "ru-RU",
+      "publisher": {"@id": "https://leveln8n.ru/#org"}
+    },
+    {
+      "@type": "Service",
+      "serviceType": "Автоматизация онлайн-записи для салонов красоты",
+      "provider": {"@id": "https://leveln8n.ru/#org"},
+      "areaServed": "RU",
+      "description": "Бот принимает клиентов в WhatsApp, Telegram, MAX, ВК и на Авито и создаёт запись в YClients. Напоминания и автозаполнение окошек."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Что такое MAX?", "acceptedAnswer": {"@type": "Answer", "text": "MAX — российский мессенджер, который предустановлен на новых смартфонах и активно набирает аудиторию. Часть ваших клиентов уже общается там."}},
+    {"@type": "Question", "name": "Зачем салону MAX, если есть WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Клиенты разные: кто-то сидит в WhatsApp, кто-то уже перешёл в MAX. Бот в MAX ловит тех, кому так удобнее, — это записи, которые иначе теряются."}},
+    {"@type": "Question", "name": "Как подключить бота в MAX?", "acceptedAnswer": {"@type": "Answer", "text": "Аккаунт YClients и 5 минут: подключение проходит через бота, дальше всё настраиваем мы. Первые 10 дней — бесплатно."}},
+    {"@type": "Question", "name": "Запись будет в YClients?", "acceptedAnswer": {"@type": "Answer", "text": "Да, как и во всех каналах: через официальный API YClients, прямо в ваш журнал."}},
+    {"@type": "Question", "name": "Сколько стоит бот в MAX?", "acceptedAnswer": {"@type": "Answer", "text": "Тариф — от 10 000 ₽/мес, MAX входит в него вместе с WhatsApp, Telegram, ВК и Авито. Первые 10 дней бесплатно, без привязки карты."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Level UP — на главную">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFD500"/><path d="M10 8v13h9v3H7V8z" fill="#1A1430"/><path d="M17 8h8l-8 8V8z" fill="#6B3FE4"/></svg>
+      Level<em>UP</em>
+    </a>
+    <div class="links">
+      <a href="#price">Тариф</a>
+      <a href="/#bot">Демо</a>
+      <a href="#faq">Вопросы</a>
+      <button class="btn btn-ghost nav-cta ghost-cta" style="padding:9px 18px;font-size:.9rem" type="button" data-consult>Консультация</button>
+      <a class="btn btn-primary nav-cta" style="padding:9px 18px;font-size:.9rem" href="/reg">Регистрация</a>
+    </div>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mmenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="#price">Тариф</a>
+  <a href="/#bot">Демо</a>
+  <a href="#faq">Вопросы</a>
+  <button class="btn btn-ghost" type="button" data-consult>Консультация</button>
+  <a class="btn btn-primary" href="/reg">Регистрация</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="blob blob-a" aria-hidden="true"></div>
+  <div class="blob blob-b" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="yc-lockup" aria-label="YClients">
+          <svg width="17" height="17" viewBox="0 0 30.2268 30.2295" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 9.03079C0 5.87139 4.09993e-06 4.28999 0.615364 3.08456C1.15654 2.02243 2.01973 1.15925 3.08186 0.618067C4.28898 0.00270741 5.86867 0.00270589 9.02808 0.00270589H21.1987C24.3581 0.00270589 25.9395 0.00270741 27.1449 0.618067C28.2071 1.15925 29.0703 2.02243 29.6114 3.08456C30.2268 4.29168 30.2268 5.87139 30.2268 9.03079V21.2014C30.2268 24.3608 30.2268 25.9422 29.6114 27.1477C29.0703 28.2098 28.2071 29.073 27.1449 29.6142C25.9378 30.2295 24.3581 30.2295 21.1987 30.2295H9.02808C5.86867 30.2295 4.28729 30.2295 3.08186 29.6142C2.01973 29.073 1.15654 28.2098 0.615364 27.1477C4.09993e-06 25.9405 0 24.3608 0 21.2014V9.03079Z" fill="#FFCB00"/><path d="M23.1465 7.58245H17.6993C17.2879 7.58245 16.9052 7.78981 16.681 8.13543L9.59845 18.9995C9.33545 19.4024 9.33545 19.9217 9.59676 20.3246L12.2841 24.4736C12.5825 24.9339 13.2552 24.9339 13.5536 24.4736L23.7804 8.75078C24.1074 8.2467 23.7467 7.58245 23.1465 7.58245Z" fill="#262626"/><path d="M10.7162 13.3671L13.766 8.75781C14.0981 8.25541 13.739 7.58441 13.1355 7.58441H7.09484C6.49465 7.58441 6.13386 8.24866 6.46093 8.75275L9.45006 13.362C9.74678 13.8189 10.4144 13.8223 10.7162 13.3671Z" fill="#262626"/></svg>
+          <svg class="yc-word" height="12" viewBox="36.5 0 95.5 27.2" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M75.9904 7.83695H72.9507V21.6008H75.9904V7.83695Z" fill="currentColor"/><path d="M47.6923 7.83695L43.7776 15.6815L40.0922 7.83695H36.5821L42.004 19.3568L38.0472 27.1053H41.5842L51.2563 7.83695H47.6923Z" fill="currentColor"/><path d="M69.9935 0.00270589H66.9825V21.601H69.9935V0.00270589Z" fill="currentColor"/><path d="M58.0557 10.425C58.87 10.4301 59.6658 10.6627 60.3536 11.096C61.0415 11.5293 61.5945 12.1446 61.9519 12.8729H65.0742C64.6578 11.3388 63.744 9.98497 62.4745 9.024C61.205 8.06303 59.6506 7.54714 58.0557 7.56063C54.0753 7.56063 50.9243 10.7824 50.9243 14.7173C50.9243 18.6523 54.0753 21.8741 58.0557 21.8741C61.4545 21.8741 64.2464 19.561 65.0759 16.3965H61.9536C61.6164 17.1468 61.0701 17.784 60.3789 18.2325C59.6877 18.6809 58.8818 18.9237 58.0574 18.9288C55.7629 18.9288 53.8005 17.0018 53.8005 14.7173C53.8005 12.4329 55.7629 10.425 58.0574 10.425H58.0557Z" fill="currentColor"/><path d="M74.4715 2.35943C73.3655 2.35943 72.5647 3.18553 72.5647 4.23248C72.5647 5.27944 73.3655 6.21344 74.4715 6.21344C75.5775 6.21344 76.3783 5.30473 76.3783 4.23248C76.3783 3.98465 76.3311 3.73851 76.235 3.50754C76.1389 3.27826 75.9989 3.0692 75.8202 2.89555C75.6432 2.7219 75.4308 2.58366 75.1998 2.49093C74.9688 2.39821 74.721 2.35438 74.4715 2.35943Z" fill="currentColor"/><path d="M112.582 3.43352H109.596V18.6017C109.596 20.4191 111.005 21.601 112.691 21.601H117.031V18.627H113.403C113.185 18.627 112.978 18.541 112.823 18.3876C112.669 18.2342 112.583 18.0268 112.583 17.811V10.8094H117.032V7.83545H112.583V3.43183L112.582 3.43352Z" fill="currentColor"/><path d="M81.392 13.1495C81.9821 11.5277 83.5298 10.4251 85.445 10.4251C87.3602 10.4251 88.8556 11.5277 89.4625 13.1495H81.3903H81.392ZM85.445 7.56242C83.4 7.56242 81.6314 8.2233 80.222 9.62766C78.9829 11.0051 78.3034 12.7904 78.3119 14.6382C78.3119 16.6192 79.0301 18.4922 80.3012 19.7853C81.655 21.0514 83.4522 21.8775 85.4416 21.8775C87.431 21.8775 89.2552 21.0514 90.6376 19.7027C91.2462 19.1244 91.634 18.4636 92.0201 17.6661L88.483 17.747C87.7092 18.5462 86.6875 18.9575 85.445 18.9575C84.2025 18.9575 83.1791 18.5731 82.4339 17.774C81.9096 17.2632 81.5269 16.6259 81.3229 15.9246H92.5208L92.5309 15.6852C92.5596 15.3868 92.6034 14.9754 92.6034 14.6298C92.6 10.56 89.5047 7.55905 85.445 7.55905V7.56242Z" fill="currentColor"/><path d="M101.333 7.56234C100.057 7.56234 98.8481 7.92312 97.9343 8.78968V7.83883H94.9486V21.6027H97.9309V13.6755C97.9309 11.9103 99.2578 10.3728 100.999 10.3728C102.741 10.3728 104.15 11.885 104.15 13.6755V21.6027H107.136V13.4512C107.138 10.0406 104.761 7.56402 101.333 7.56402V7.56234Z" fill="currentColor"/><path d="M127.78 13.2087H123.464C123.152 13.2003 122.857 13.0705 122.64 12.8496C122.422 12.6271 122.301 12.3287 122.301 12.0185C122.301 11.7083 122.422 11.4099 122.64 11.1873C122.857 10.9648 123.154 10.835 123.464 10.8282H131.197V7.83234H123.464C122.345 7.83234 121.272 8.27574 120.482 9.06306C119.691 9.85039 119.246 10.9193 119.246 12.0336C119.246 13.148 119.691 14.2169 120.482 15.0042C121.272 15.7916 122.345 16.235 123.464 16.235H127.78C127.937 16.2316 128.092 16.2602 128.235 16.3176C128.38 16.3749 128.512 16.4625 128.623 16.5721C128.733 16.6817 128.82 16.8132 128.878 16.9565C128.937 17.0998 128.965 17.2549 128.962 17.41C128.962 17.7253 128.837 18.0271 128.616 18.2513C128.395 18.4755 128.095 18.607 127.78 18.6155H119.796V21.6113H127.78C128.899 21.6113 129.972 21.1679 130.764 20.3806C131.555 19.5933 132 18.5244 132 17.41C132 16.2956 131.555 15.2268 130.764 14.4394C129.973 13.6521 128.899 13.2087 127.78 13.2087Z" fill="currentColor"/></svg>
+        </span>
+        <span class="yc-sep"></span>
+        <span class="yc-tail">Автоматизация только для салонов на этой платформе</span>
+        <span class="yc-tail-m">Только для салонов на YClients</span>
+      </p>
+      <h1>Бот в MAX для салона красоты: запись клиентов 24/7</h1>
+      <p class="sub">MAX — российский мессенджер, который уже встроен в новые смартфоны, и клиенты в него переходят. ИИ-бот отвечает там, где ваши гости: уточняет услугу, время и мастера и создаёт запись в YClients.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="/reg">Попробовать 10 дней бесплатно</a>
+        <button class="btn btn-ghost" type="button" data-consult>Задать вопрос</button>
+      </div>
+      <div class="trust">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Официальный API YClients</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Данные под 152-ФЗ, пароль не храним</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Первые 10 дней бесплатно</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Бот в MAX для салона красоты — что входит</h2>
+    <p class="lede">Наводите курсор на плитку — расскажем подробнее.</p>
+    <div class="feats">
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z" stroke-linejoin="round"/></svg></span>
+        <b>Бот там, где клиент</b><p>Клиент не должен скачивать ничего нового: бот отвечает в его мессенджере.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Часть клиентов уже сидит в MAX — и им проще написать там, чем искать вас в WhatsApp. Теперь эти сообщения тоже становятся записями.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <b>Запись 24/7</b><p>Уточняет услугу, мастера и время в диалоге и создаёт запись в YClients.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Бот понимает свободную речь: «можно к Ане завтра после работы?» — находит слот и записывает. Ночью работает так же, как днём.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 10a6 6 0 1 0-12 0c0 4.4-1.8 5.4-1.8 5.4h15.6S18 14.4 18 10z" stroke-linejoin="round"/><path d="M10.3 19a2 2 0 0 0 3.4 0" stroke-linecap="round"/></svg></span>
+        <b>Напоминания и подтверждения</b><p>Визит подтверждается за сутки, напоминание приходит за 2 часа.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Клиенты, записавшиеся через MAX, получают напоминания там же — неявок меньше, доходимость выше.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5V6z" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <b>Официальные бот-инструменты MAX</b><p>Работаем через официальный API мессенджера MAX.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Бот подключается как официальный бот MAX с вашим YClients — без серых схем.</div>
+      </div>
+      <div class="feat" tabindex="0">
+        <span class="feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7" stroke-linecap="round"/></svg></span>
+        <b>Все каналы в одном тарифе</b><p>MAX работает вместе с WhatsApp, Telegram, ВК и Авито.</p>
+        <span class="feat-q">?</span>
+        <div class="feat-tip">Клиент пишет в любой канал — запись одна и в том же журнале YClients. Смешанные диалоги (написал в MAX, продолжил в WhatsApp) не теряются.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <h2>Сколько стоит ИИ-администратор</h2>
+    <p class="lede">Один тариф для любого салона. Подключение, настройка и поддержка входят в стоимость, без мелкого шрифта.</p>
+    <div class="price">
+      <div class="p-row hot">
+        <div class="p-name"><b>Единый тариф</b><span class="p-badge">Всё включено</span><span class="leader"></span><span class="p-price">от 10 000 ₽<small>/мес</small></span></div>
+        <p class="p-desc">ИИ-администратор во всех мессенджерах и Авито, запись в YClients, напоминания, лист ожидания и автозаполнение окошек, ответы на отзывы, отчёты владельцу. Хочешь подробности, что входит, — оставь заявку.</p>
+        <p class="p-trial">Первые 10 дней — бесплатно, без привязки карты. Отключиться можно в любой момент.</p>
+        <div class="p-act"><button class="btn btn-primary btn-sm" type="button" data-consult data-plan="Единый, от 10 000 ₽/мес">Подключить</button></div>
+      </div>
+    </div>
+    <div class="price-cta">
+      <a class="btn btn-primary" href="/reg">Попробовать 10 дней бесплатно</a>
+      <button class="btn btn-ghost" type="button" data-consult>Оставить заявку</button>
+      <span class="note">Первые 10 дней — бесплатно, без привязки карты, отключиться можно в любой момент.</span>
+    </div>
+    <div class="trial-banner">Первые 10 дней бесплатно, без привязки карты</div>
+  </div>
+</section>
+
+<!-- ============ CONNECT ============ -->
+<section>
+  <div class="wrap">
+    <h2>Как проходит подключение</h2>
+    <p class="lede" style="margin-bottom:28px">Просто зарегистрируйтесь — личный кабинет создастся сразу. Все подробности и пошаговые инструкции вы найдёте в личном кабинете.</p>
+    <div class="btns" style="display:flex;gap:14px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/reg">Зарегистрироваться</a>
+      <a class="btn btn-ghost" href="/cabinet">Войти в кабинет</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details>
+        <summary>Что такое MAX?</summary>
+        <p>MAX — российский мессенджер, который предустановлен на новых смартфонах и активно набирает аудиторию. Часть ваших клиентов уже общается там.</p>
+      </details>
+      <details>
+        <summary>Зачем салону MAX, если есть WhatsApp?</summary>
+        <p>Клиенты разные: кто-то сидит в WhatsApp, кто-то уже перешёл в MAX. Бот в MAX ловит тех, кому так удобнее, — это записи, которые иначе теряются.</p>
+      </details>
+      <details>
+        <summary>Как подключить бота в MAX?</summary>
+        <p>Аккаунт YClients и 5 минут: подключение проходит через бота, дальше всё настраиваем мы. Первые 10 дней — бесплатно.</p>
+      </details>
+      <details>
+        <summary>Запись будет в YClients?</summary>
+        <p>Да, как и во всех каналах: через официальный API YClients, прямо в ваш журнал.</p>
+      </details>
+      <details>
+        <summary>Сколько стоит бот в MAX?</summary>
+        <p>Тариф — от 10 000 ₽/мес, MAX входит в него вместе с WhatsApp, Telegram, ВК и Авито. Первые 10 дней бесплатно, без привязки карты.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Попробуй 10 дней бесплатно</h2>
+    <p class="lede">Хочешь подробности, что входит в тариф, — оставь заявку или напиши боту. Подключись и посмотри на работу системы в своём салоне: первые 10 дней — бесплатно.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.51 8.9 19.1c.36 0 .7-.15.96-.42l2.3-2.2 4.76 3.48c.87.48 1.5.23 1.72-.8l3.12-14.6c.28-1.3-.47-1.8-1.33-1.5L1.6 9.4c-1.27.5-1.25 1.2-.22 1.5l4.66 1.45L18.3 5.3c.5-.33.96-.15.58.18L9.04 15.5z"/></svg>
+        Написать боту в Telegram
+      </a>
+      <button class="btn btn-ghost" type="button" data-consult>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
+        Оставить заявку
+      </button>
+      <a class="btn btn-ghost" href="/reg">Подключиться</a>
+    </div>
+    <div class="f-contacts">
+      <a class="fc" href="tel:+79930930196">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
+        8 993 093-01-96
+      </a>
+      <a class="fc" href="mailto:info@leveln8n.ru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        info@leveln8n.ru
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ МОДАЛКА «КОНСУЛЬТАЦИЯ»: боты + заявка на звонок ============ -->
+<div class="cmodal" id="cmodal" hidden>
+  <div class="cmodal-bg" data-close></div>
+  <div class="cmodal-card" role="dialog" aria-modal="true" aria-labelledby="cmodal-title">
+    <button class="cmodal-x" type="button" data-close aria-label="Закрыть">✕</button>
+    <h3 id="cmodal-title">Консультация по продукту</h3>
+    <p class="cmodal-sub">Наши агенты на связи 24/7. Выберите, где удобнее общаться:</p>
+    <div class="cmodal-bots">
+      <a class="btn btn-primary" href="https://t.me/managers_levelup_bot" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.51 8.9 19.1c.36 0 .7-.15.96-.42l2.3-2.2 4.76 3.48c.87.48 1.5.23 1.72-.8l3.12-14.6c.28-1.3-.47-1.8-1.33-1.5L1.6 9.4c-1.27.5-1.25 1.2-.22 1.5l4.66 1.45L18.3 5.3c.5-.33.96-.15.58.18L9.04 15.5z"/></svg>
+        Бот Telegram
+      </a>
+      <a class="btn btn-ghost" href="https://max.ru/se13374980_1_bot" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v11H8l-4 3.5V6z" stroke-linejoin="round"/><path d="M8 10.5h8M8 13.5h5" stroke-linecap="round"/></svg>
+        Бот MAX
+      </a>
+    </div>
+    <div class="cmodal-div"><span>или</span></div>
+    <p class="cmodal-callhead">Заявка на звонок</p>
+    <p class="cmodal-callnote">Перезвоним в течение часа в рабочее время.</p>
+    <form class="cmodal-form" id="cform" novalidate>
+      <input type="text" name="name" placeholder="Ваше имя" required maxlength="120" autocomplete="name">
+      <input type="tel" name="phone" placeholder="+7 900 000-00-00" required maxlength="40" autocomplete="tel" inputmode="tel">
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary" type="submit" id="cform-btn">Перезвоните мне</button>
+      <p class="cmodal-err" id="cform-err" hidden></p>
+      <p class="cmodal-note">Нажимая кнопку, вы соглашаетесь с <a href="/privacy" target="_blank" rel="noopener">политикой обработки персональных данных</a>.</p>
+    </form>
+    <div class="cmodal-ok" id="cform-ok" hidden>✓ Заявка принята. Перезвоним в ближайшее время — обычно в течение часа в рабочее время.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <a class="f-mark" href="/" aria-label="Level UP — на главную">
+        <svg width="38" height="38" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFD500"/><path d="M10 8v13h9v3H7V8z" fill="#1A1430"/><path d="M17 8h8l-8 8V8z" fill="#A78BFA"/></svg>
+        <span>Level<em>UP</em></span>
+      </a>
+      <nav aria-label="Контакты и поддержка">
+        <a class="f-pill" href="tel:+79930930196">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>
+          8 993 093-01-96
+        </a>
+        <a class="f-pill" href="mailto:info@leveln8n.ru">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+          info@leveln8n.ru
+        </a>
+        <a class="f-pill" href="https://t.me/levelup_mark_bot" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.2 3.2 11c-.8.3-.8 1.4 0 1.7l4.2 1.5 1.6 5c.2.7 1.1.9 1.6.3l2.4-2.6 4.5 3.3c.6.4 1.4.1 1.6-.6l2.9-13.3c.2-.8-.6-1.5-1.5-1.1Z"/><path d="m7.4 14.2 9.4-6.3-6.4 7.4-.6 4.2"/></svg>
+          @levelup_mark_bot
+        </a>
+      </nav>
+    </div>
+    <div class="f-cols">
+      <nav aria-label="Продукт"><span class="f-t">Продукт</span>
+        <div class="f-l">
+          <a href="/ai-administrator">ИИ-администратор — что делает и сколько стоит</a>
+          <a href="/booking-bot">Чат-бот для записи клиентов</a>
+          <a href="/whatsapp-bot">WhatsApp-бот для салона</a>
+          <a href="/no-show">Как снизить неявки</a>
+          <a href="/avito">Запись клиентов с Авито</a>
+          <a href="/max-bot">Бот в MAX</a>
+          <a href="/#bot">Демо-бот живого салона</a>
+          <a href="/#price">Тариф — от 10 000 ₽/мес</a>
+        </div>
+      </nav>
+      <nav aria-label="Компания"><span class="f-t">Компания</span>
+        <div class="f-l">
+          <a href="/#case">Кейс салона «Маомао»</a>
+          <a href="#faq">Частые вопросы</a>
+          <a href="/reg">Регистрация</a>
+        </div>
+      </nav>
+      <nav aria-label="Документы"><span class="f-t">Документы</span>
+        <div class="f-l">
+          <a href="/privacy">Политика обработки данных</a>
+          <a href="/terms">Соглашение</a>
+          <a href="/consent">Согласие на обработку ПДн</a>
+          <a href="/cookies">Cookie</a>
+        </div>
+      </nav>
+    </div>
+    <div class="f-bot">
+      <span>Level UP © 2026</span>
+      <span>Кургаев Михаил Владимирович · самозанятый (НПД) · ИНН 165049818647</span>
+    </div>
+    <p class="f-note">Обработка данных — через официальный API YClients, 152-ФЗ. Пароль от YClients не хранится.</p>
+  </div>
+</footer>
+
+<script>
+// мобильное меню (бургер, фуллскрин + блокировка скролла)
+(function(){
+  var burger=document.getElementById('burger'),menu=document.getElementById('mmenu');
+  if(!burger||!menu)return;
+  var close=function(){
+    menu.classList.remove('open');
+    burger.classList.remove('x');
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Открыть меню');
+    document.body.classList.remove('no-scroll');
+  };
+  burger.addEventListener('click',function(){
+    var open=!menu.classList.contains('open');
+    if(open){
+      menu.classList.add('open');
+      burger.classList.add('x');
+      burger.setAttribute('aria-expanded','true');
+      burger.setAttribute('aria-label','Закрыть меню');
+      document.body.classList.add('no-scroll');
+    }else{close();}
+  });
+  menu.addEventListener('click',function(e){if(e.target.closest('a,button'))close();});
+  window.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+
+// модалка «Консультация»: бот + заявка на звонок, план тарифа в лиде
+(function(){
+  var m=document.getElementById('cmodal');
+  if(!m)return;
+  var form=document.getElementById('cform'),btn=document.getElementById('cform-btn'),
+      err=document.getElementById('cform-err'),ok=document.getElementById('cform-ok'),
+      sub=document.querySelector('.cmodal-sub'),card=m.querySelector('.cmodal-card');
+  var plan='',lastFocus=null;
+  var focusables=function(){
+    return Array.prototype.filter.call(card.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden])'),function(el){return el.offsetParent!==null;});
+  };
+  var open=function(src){
+    plan=src&&src.getAttribute('data-plan')||'';
+    if(plan){
+      sub.textContent='Тариф «'+plan.split(',')[0]+'» — '+plan.split(',')[1].trim()+'. Оставьте телефон, перезвоним и подключим.';
+    }else{
+      sub.textContent='Наши агенты на связи 24/7. Выберите, где удобнее общаться:';
+    }
+    lastFocus=document.activeElement;
+    m.hidden=false;
+    document.body.classList.add('no-scroll');
+    var f=focusables();if(f.length)f[0].focus();
+  };
+  var close=function(){
+    m.hidden=true;
+    document.body.classList.remove('no-scroll');
+    if(lastFocus)lastFocus.focus();
+  };
+  document.querySelectorAll('[data-consult]').forEach(function(b){b.addEventListener('click',function(){open(b);});});
+  m.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close();});
+  window.addEventListener('keydown',function(e){
+    if(m.hidden)return;
+    if(e.key==='Escape')close();
+    if(e.key==='Tab'){
+      var f=focusables();
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.elements.name.value.trim(),phone=form.elements.phone.value.trim();
+    var digits=phone.replace(/\D/g,'');
+    err.hidden=true;
+    if(!name){err.textContent='Укажите имя';err.hidden=false;return;}
+    if(!phone||digits.length<11){err.textContent='Телефон — минимум 11 цифр, например +7 900 000-00-00';err.hidden=false;return;}
+    btn.disabled=true;btn.textContent='Отправляем…';
+    var msg=plan?('Заявка с сайта: тариф «'+plan+'» (кнопка «Консультация»)'):'Заявка на звонок с сайта (кнопка «Консультация»)';
+    fetch('/api/leads/public',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,phone:phone,company:form.elements.company.value||'',message:msg})
+    }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(res){
+        if(res.ok&&res.d.ok!==false){
+          form.hidden=true;ok.hidden=false;
+        }else{
+          throw new Error('bad');
+        }
+      })
+      .catch(function(){
+        err.textContent='Сеть моргнула — не отправилось. Попробуйте ещё раз или напишите боту Telegram.';
+        err.hidden=false;
+        btn.disabled=false;btn.textContent='Перезвоните мне';
+      });
+  });
+})();
+</script>
+
+<!-- ============ движение: hero-блобы, появления при скролле, hover-превью направлений ============ -->
+<style>
+/* живой первый экран: мягкие пятна света, плывут медленно */
+.hero{position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;z-index:0}
+.blob-a{width:640px;height:640px;top:-240px;right:-200px;background:radial-gradient(circle at center,rgba(107,63,228,.12),rgba(107,63,228,0) 66%);animation:driftA 16s ease-in-out infinite alternate}
+.blob-b{width:540px;height:540px;bottom:-260px;left:-210px;background:radial-gradient(circle at center,rgba(255,213,0,.16),rgba(255,213,0,0) 66%);animation:driftB 13s ease-in-out infinite alternate}
+.hero .wrap{position:relative;z-index:1}
+@keyframes driftA{from{transform:translate(0,0) scale(1)}to{transform:translate(-44px,38px) scale(1.06)}}
+@keyframes driftB{from{transform:translate(0,0) scale(1)}to{transform:translate(38px,-32px) scale(1.05)}}
+/* каскадный выход hero при загрузке */
+.hero .eyebrow,.hero h1,.hero .sub,.hero .btns,.hero .trust,.hero .hero-vis{opacity:0;animation:riseIn .7s cubic-bezier(.19,.74,.22,1) forwards}
+.hero .eyebrow{animation-delay:.05s}
+.hero h1{animation-delay:.14s}
+.hero .sub{animation-delay:.22s}
+.hero .btns{animation-delay:.3s}
+.hero .trust{animation-delay:.38s}
+.hero .hero-vis{animation-delay:.46s}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* плавные появления при скролле */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.19,.74,.22,1)}
+.rv.in{opacity:1;transform:none}
+.rv.done{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,opacity .3s ease}
+/* «Для кого»: карточки чуть приподнимаются, иконка загорается */
+.biz-card{transition:opacity .65s ease,transform .65s cubic-bezier(.19,.74,.22,1),border-color .25s ease}
+.biz-card:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){
+  .blob{animation:none}
+  .hero .eyebrow,.hero h1,.hero .sub,.hero .btns,.hero .trust,.hero .hero-vis{animation:none;opacity:1}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+<script>
+(function(){
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 1) появления при скролле: заголовки, карточки, тарифы, шаги, faq */
+  if(!rm&&'IntersectionObserver' in window){
+    var sel=['section h2','section .lede','.stat','.v-embed','.v-cta','.feat','.biz-card','.case','.p-row','.p-addon','.step','.band-in','.faq details'];
+    var els=[];
+    sel.forEach(function(s){els=els.concat(Array.prototype.slice.call(document.querySelectorAll(s)));});
+    var counts=new Map();
+    els.forEach(function(el){
+      var p=el.parentElement,i=counts.get(p)||0;counts.set(p,i+1);
+      el.classList.add('rv');
+      el.style.transitionDelay=Math.min(i,7)*70+'ms';
+    });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var el=en.target;io.unobserve(el);
+        el.classList.add('in');
+        setTimeout(function(){el.classList.add('done');el.style.transitionDelay='';},1100);
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+  /* 2) видео платформы: оверлей запускает воспроизведение со звуком */
+  var vp=document.querySelector('.v-embed .v-play');
+  if(vp){
+    var vd=vp.closest('.v-embed').querySelector('video');
+    vp.addEventListener('click',function(){
+      if(!vd)return;
+      vp.remove();
+      var p=vd.play();if(p&&p.catch)p.catch(function(){});
+    });
+  }
+  /* 3) тултипы «Что умеет» на тач-устройствах: тап открывает, повторный — закрывает */
+  if(window.matchMedia('(hover:none)').matches){
+    var fs=document.querySelectorAll('.feat');
+    fs.forEach(function(f){
+      f.addEventListener('click',function(){
+        var was=f.classList.contains('open');
+        document.querySelectorAll('.feat.open').forEach(function(o){o.classList.remove('open');});
+        if(!was)f.classList.add('open');
+      });
+    });
+    document.addEventListener('click',function(e){
+      if(!e.target.closest('.feat'))document.querySelectorAll('.feat.open').forEach(function(o){o.classList.remove('open');});
+    });
+  }
+})();
+</script>
+
+<!-- cookie banner -->
+<style>
+.ckbn{position:fixed;left:16px;right:16px;bottom:16px;z-index:105;max-width:720px;margin:0 auto;background:#FFFFFF;border:1px solid var(--line);border-radius:var(--r-card);padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.85rem;color:var(--muted);box-shadow:0 12px 32px rgba(26,20,48,.25)}
+.ckbn a{color:var(--iris)}
+.ckbn button{font-family:var(--font-body);font-size:.85rem;font-weight:600;color:#1A1430;background:var(--sun);border:0;border-radius:var(--r-pill);padding:9px 20px;cursor:pointer}
+.ckbn button:hover{background:var(--sun-deep)}
+.ckbn[hidden]{display:none!important}
+@media(max-width:600px){.ckbn{padding:12px 14px;gap:10px}}
+</style>
+<div class="ckbn" id="ckbn" hidden>
+  <span>Мы используем только технические cookie для работы сайта и личного кабинета. Без аналитики и рекламы. <a href="/cookies">Подробнее</a></span>
+  <button type="button" id="ckbn-ok">Понятно</button>
+</div>
+<script>
+(function(){
+  var ok=false;
+  try{ok=localStorage.getItem('lu_cookie_ok')==='1';}catch(e){}
+  if(ok)return;
+  var b=document.getElementById('ckbn');
+  var shown=false;
+  var show=function(){
+    if(shown)return;shown=true;
+    b.hidden=false;
+    window.removeEventListener('scroll',show);
+  };
+  // не накрываем CTA первого экрана: показываем после скролла или через 8 секунд
+  window.addEventListener('scroll',show,{passive:true});
+  setTimeout(show,8000);
+  document.getElementById('ckbn-ok').addEventListener('click',function(){
+    b.hidden=true;
+    try{localStorage.setItem('lu_cookie_ok','1');}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
