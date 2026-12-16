@@ -1,0 +1,164 @@
+/* Новогоднее оформление leveln8n.ru (1 дек — 15 янв): гирлянда, снег, Огненная Коза 2027.
+   Всё pointer-events:none; prefers-reduced-motion отключает движение. */
+.ny-garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  pointer-events: none;
+  z-index: 900;
+}
+.ny-garland svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ny-bulb {
+  animation: nyGlow 1.6s ease-in-out infinite;
+}
+@keyframes nyGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.ny-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 890;
+}
+.ny-badge {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 910;
+  width: 132px;
+  user-select: none;
+  pointer-events: none;
+  animation: nyHover 4s ease-in-out infinite;
+}
+@keyframes nyHover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.ny-flame {
+  transform-origin: 50% 100%;
+  animation: nyFlick 0.9s ease-in-out infinite;
+}
+.ny-f2 {
+  animation-delay: 0.35s;
+}
+.ny-f3 {
+  animation-delay: 0.6s;
+}
+.ny-f4 {
+  animation-delay: 0.15s;
+}
+@keyframes nyFlick {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.9;
+  }
+  30% {
+    transform: scaleY(1.22) scaleX(0.94);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(0.9) scaleX(1.06);
+    opacity: 0.75;
+  }
+}
+.ny-glow {
+  animation: nyPulse 2.2s ease-in-out infinite;
+}
+@keyframes nyPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(255, 120, 40, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 120, 40, 0.85));
+  }
+}
+.ny-spark {
+  border-radius: 50%;
+  animation: nyRise 1.6s ease-out infinite;
+}
+@keyframes nyRise {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--ny-dx, 10px), -64px) scale(0.2);
+    opacity: 0;
+  }
+}
+.ny-year {
+  text-anchor: middle;
+  font-weight: 800;
+  font-size: 26px;
+  fill: #ffd86b;
+  letter-spacing: 2px;
+}
+.ny-runner {
+  position: fixed;
+  bottom: 12px;
+  left: -240px;
+  z-index: 895;
+  width: 190px;
+  pointer-events: none;
+  animation: nyRun 16s linear infinite;
+}
+@keyframes nyRun {
+  0% {
+    transform: translateX(0);
+  }
+  45%,
+  60% {
+    transform: translateX(58vw);
+  }
+  100% {
+    transform: translateX(116vw);
+  }
+}
+.ny-bob {
+  animation: nyBob 0.5s ease-in-out infinite;
+}
+@keyframes nyBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-bulb,
+  .ny-badge,
+  .ny-flame,
+  .ny-glow,
+  .ny-spark,
+  .ny-runner,
+  .ny-bob {
+    animation: none !important;
+  }
+  .ny-spark,
+  .ny-runner {
+    display: none !important;
+  }
+}
