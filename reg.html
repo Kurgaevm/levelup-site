@@ -403,7 +403,7 @@ footer b{color:var(--text);font-weight:600}
     btn.disabled=true;btn.style.opacity=.6;
     fetch("/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
       .then(function(r){return r.json().then(function(j){if(!r.ok)throw j.error||"Ошибка";return j})})
-      .then(function(){f.style.display="none";document.getElementById("regDone").style.display="block";setTimeout(function(){window.location.href="/cabinet"},1200)})
+      .then(function(){f.style.display="none";try{ym(114893355,"reachGoal","register_success")}catch(e){}document.getElementById("regDone").style.display="block";setTimeout(function(){window.location.href="/cabinet"},1200)})
       .catch(function(msg){
         btn.disabled=false;btn.style.opacity=1;
         err.textContent=typeof msg==="string"?msg:"Сеть моргнула. Если аккаунт создался — просто войдите в кабинете. Попробуйте ещё раз.";
